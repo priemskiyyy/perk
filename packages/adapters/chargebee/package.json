@@ -1,0 +1,61 @@
+{
+  "name": "@priemskiyyy/perk-chargebee",
+  "version": "0.1.0",
+  "description": "Chargebee entitlements for perk on the server: a customer's feature entitlements over the Chargebee client you configure.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/perk.git",
+    "directory": "packages/adapters/chargebee"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/perk/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit -p .",
+    "lint:eslint": "eslint src",
+    "test:unit": "vitest run --root ../../.. --project chargebee"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/perk": ">=0.1.0 <0.2",
+    "chargebee": ">=3.0.0 <4"
+  },
+  "peerDependenciesMeta": {
+    "chargebee": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@priemskiyyy/perk": "workspace:*"
+  },
+  "keywords": [
+    "chargebee",
+    "server",
+    "node",
+    "entitlements",
+    "subscriptions",
+    "typescript",
+    "perk",
+    "adapter"
+  ]
+}
