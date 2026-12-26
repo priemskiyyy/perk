@@ -1,0 +1,62 @@
+{
+  "name": "@priemskiyyy/perk-openmeter",
+  "version": "0.1.0",
+  "description": "OpenMeter for perk on the server: a customer's access and granted amounts over the OpenMeter client you create.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/perk.git",
+    "directory": "packages/adapters/openmeter"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/perk/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit -p .",
+    "lint:eslint": "eslint src",
+    "test:unit": "vitest run --root ../../.. --project openmeter"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/perk": ">=0.1.0 <0.2",
+    "@openmeter/sdk": ">=1.0.0-beta.233 <2"
+  },
+  "peerDependenciesMeta": {
+    "@openmeter/sdk": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@priemskiyyy/perk": "workspace:*"
+  },
+  "keywords": [
+    "openmeter",
+    "server",
+    "node",
+    "entitlements",
+    "limits",
+    "metering",
+    "typescript",
+    "perk",
+    "adapter"
+  ]
+}
