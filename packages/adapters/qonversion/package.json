@@ -1,0 +1,60 @@
+{
+  "name": "@priemskiyyy/perk-qonversion",
+  "version": "0.1.0",
+  "description": "Qonversion React Native entitlements for perk: access and managed identity over the Qonversion SDK you initialize.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/perk.git",
+    "directory": "packages/adapters/qonversion"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/perk/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit -p .",
+    "lint:eslint": "eslint src",
+    "test:unit": "vitest run --root ../../.. --project qonversion"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/perk": ">=0.1.0 <0.2",
+    "@qonversion/react-native-sdk": ">=10.0.0 <11"
+  },
+  "peerDependenciesMeta": {
+    "@qonversion/react-native-sdk": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@priemskiyyy/perk": "workspace:*"
+  },
+  "keywords": [
+    "qonversion",
+    "react-native",
+    "entitlements",
+    "subscriptions",
+    "typescript",
+    "perk",
+    "adapter"
+  ]
+}
