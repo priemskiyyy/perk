@@ -1,0 +1,23 @@
+node_modules/
+.idea/
+.DS_Store
+.env
+.env.*
+!.env.example
+dist/
+coverage/
+*.tgz
+.artifacts/
+
+# pnpm store created by the packed-consumer check
+.pnpm-store/
+
+# VitePress
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+
+# Expo
+.expo/
+
+# Relay and Dock are not on npm yet, see vendor/README.md
+!vendor/*.tgz
