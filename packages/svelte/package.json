@@ -1,0 +1,54 @@
+{
+  "name": "@priemskiyyy/perk-svelte",
+  "version": "0.1.0",
+  "description": "Svelte stores for perk: entitlement access, status and native records, from handles or registered names, over a context that starts nothing.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/perk.git",
+    "directory": "packages/svelte"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/perk/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit -p . && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
+    "lint:eslint": "eslint src",
+    "test:unit": "vitest run --root ../.. --project svelte"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/perk": ">=0.1.0 <0.2",
+    "svelte": ">=5.0.0 <6"
+  },
+  "devDependencies": {
+    "@priemskiyyy/perk": "workspace:*"
+  },
+  "keywords": [
+    "svelte",
+    "stores",
+    "entitlements",
+    "subscriptions",
+    "typescript",
+    "perk"
+  ]
+}
