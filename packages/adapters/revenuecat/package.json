@@ -1,0 +1,62 @@
+{
+  "name": "@priemskiyyy/perk-revenuecat",
+  "version": "0.1.0",
+  "description": "RevenueCat React Native entitlements for perk: CustomerInfo access, managed identity and honest evidence, over the Purchases SDK you configure.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/perk.git",
+    "directory": "packages/adapters/revenuecat"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/perk/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit -p .",
+    "lint:eslint": "eslint src",
+    "test:unit": "vitest run --root ../../.. --project revenuecat"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/perk": ">=0.1.0 <0.2",
+    "react-native-purchases": ">=10.0.0 <13"
+  },
+  "peerDependenciesMeta": {
+    "react-native-purchases": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@priemskiyyy/perk": "workspace:*"
+  },
+  "keywords": [
+    "revenuecat",
+    "react-native-purchases",
+    "entitlements",
+    "subscriptions",
+    "react-native",
+    "expo",
+    "typescript",
+    "perk",
+    "adapter"
+  ]
+}
