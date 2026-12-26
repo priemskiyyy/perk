@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "Lumen",
+    "slug": "perk-lumen",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "platforms": ["ios", "android", "web"],
+    "ios": {
+      "bundleIdentifier": "dev.perk.example"
+    },
+    "android": {
+      "package": "dev.perk.example"
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}
