@@ -1,0 +1,9 @@
+pnpm-lock.yaml
+dist
+node_modules
+.artifacts
+.pnpm-store
+coverage
+docs/.vitepress/cache
+docs/.vitepress/dist
+.expo
