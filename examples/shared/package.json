@@ -1,0 +1,15 @@
+{
+  "name": "example-shared",
+  "private": true,
+  "type": "module",
+  "description": "The Lumen domain and UI recipes the examples share: accounts, plans, your entitlements API with its latency and outages, the Perk over it, and the Tailwind styles.",
+  "scripts": {
+    "lint:typescript": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@phosphor-icons/core": "2.1.1",
+    "@priemskiyyy/perk": "workspace:*",
+    "@priemskiyyy/perk-http": "workspace:*",
+    "class-variance-authority": "0.7.1"
+  }
+}
