@@ -1,0 +1,66 @@
+# @priemskiyyy/perk-revenuecat
+
+RevenueCat's React Native SDK as [Perk](../../core)'s entitlement authority. You pass in the `Purchases` class your application configured, so this package imports no SDK.
+
+## Installation
+
+```sh
+pnpm add @priemskiyyy/perk @priemskiyyy/perk-revenuecat react-native-purchases
+```
+
+## Create a Perk
+
+```ts
+import { entitlement, Perk } from "@priemskiyyy/perk";
+import { revenuecat } from "@priemskiyyy/perk-revenuecat";
+import Purchases from "react-native-purchases";
+
+Purchases.configure({ apiKey: REVENUECAT_API_KEY });
+
+export const perk = new Perk({
+  adapter: revenuecat({ sdk: Purchases }),
+  schema: {
+    premium: entitlement(),
+    exports: entitlement({ key: "pro_exports" }),
+  },
+});
+
+await perk.start({ identity: user?.id ?? null });
+```
+
+`perk.native` is `typeof Purchases`, `perk.snapshot` is the accepted `CustomerInfo`, and an entitlement's `native` is its `PurchasesEntitlementInfo`.
+
+## What it maps
+
+| Perk                     | RevenueCat                                                                                                                      |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| `granted`                | the key is in `customerInfo.entitlements.active`                                                                                |
+| `denied`                 | it is not; a complete CustomerInfo lists every active entitlement                                                               |
+| `native`                 | `customerInfo.entitlements.all[key]`, active or not, or `null`                                                                  |
+| `recheckAt`              | an active entitlement's `expirationDateMillis`; `null` for lifetime access                                                      |
+| identity `key`           | `getAppUserID()`, read before and after every read                                                                              |
+| identity `id`            | the App User ID, or `null` when `isAnonymous()`                                                                                 |
+| `evidence.issuedAt`      | `customerInfo.requestDate`                                                                                                      |
+| `evidence.integrity`     | Trusted Entitlements: `VERIFIED` and `VERIFIED_ON_DEVICE` are `verified`, `NOT_REQUESTED` is `unverified`, `FAILED` is `failed` |
+| `evidence.source`        | always `unknown`: the SDK does not say when it served its cache                                                                 |
+| `evidence.revalidatedAt` | always `null`: a resolved read does not prove a fetch happened                                                                  |
+
+Access comes only from RevenueCat's own active flag. An expiry is a reason to read again, never a revocation: RevenueCat may have renewed the subscription or granted a grace period.
+
+## Identity
+
+- A user id calls `logIn` directly, also when switching from another user, with RevenueCat's own aliasing. The current user is not logged in again.
+- `null` calls `logOut`, which gives the device a new anonymous App User ID. An anonymous user is left as it is: RevenueCat rejects `logOut` for one.
+- A read brackets `getCustomerInfo` between two `getAppUserID` calls. If the user changed in between, the read fails with `IDENTITY_MISMATCH` instead of labelling one user's entitlements as another's.
+
+If your RevenueCat project never uses anonymous users, never switch Perk to `null`: switch between user ids directly.
+
+## Updates and refresh
+
+`addCustomerInfoUpdateListener` only asks Perk to read again, because the CustomerInfo it delivers does not say whose it is. RevenueCat calls it after SDK activity such as a purchase; there is no backend push.
+
+`perk.refresh()` calls `invalidateCustomerInfoCache()` before reading. RevenueCat's own documentation warns that invalidating the cache can leave the app in an invalid state, and it is not supported on react-native-web: call `refresh()` after purchases, restores and returns to the foreground, not on a timer.
+
+## Tests
+
+The adapter runs the Perk conformance suite and its own tests against an in-process fake of `Purchases`, and its structural types are typechecked against `react-native-purchases` 12.4.0, 11.1.1 and 10.10.1. It has not run on a device or against RevenueCat's backend from this repository.
