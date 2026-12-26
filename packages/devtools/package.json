@@ -1,0 +1,91 @@
+{
+  "name": "@priemskiyyy/perk-devtools",
+  "version": "0.1.0",
+  "description": "A read-only inspector for perk: adapter, status, subject kind, evidence, rechecks, entitlements and a timeline, framework-independent with React, Vue, Solid and Svelte wrappers.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/perk.git",
+    "directory": "packages/devtools"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/perk/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js",
+      "default": "./dist/react.js"
+    },
+    "./vue": {
+      "types": "./dist/vue.d.ts",
+      "import": "./dist/vue.js",
+      "default": "./dist/vue.js"
+    },
+    "./solid": {
+      "types": "./dist/solid.d.ts",
+      "import": "./dist/solid.js",
+      "default": "./dist/solid.js"
+    },
+    "./svelte": {
+      "types": "./dist/svelte.d.ts",
+      "import": "./dist/svelte.js",
+      "default": "./dist/svelte.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit -p .",
+    "lint:eslint": "eslint src",
+    "test:unit": "vitest run --root ../.. --project devtools"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/perk": ">=0.1.0 <0.2",
+    "react": ">=18.2.0 <20",
+    "solid-js": ">=1.8.0 <2",
+    "svelte": ">=5.29.0 <6",
+    "vue": ">=3.5.0 <4"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "solid-js": {
+      "optional": true
+    },
+    "svelte": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@priemskiyyy/perk": "workspace:*"
+  },
+  "keywords": [
+    "devtools",
+    "inspector",
+    "entitlements",
+    "subscriptions",
+    "typescript",
+    "perk"
+  ]
+}
