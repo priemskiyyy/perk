@@ -1,0 +1,58 @@
+{
+  "name": "@priemskiyyy/perk-cli",
+  "version": "0.1.0",
+  "description": "The perk command: why somebody is in or out, what your shops really sell, a gift for a tester, and a purchase that happens only on your machine.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/perk.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/perk/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "engines": {
+    "node": "^22.18.0 || >=24.11.0"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "bin": {
+    "perk": "./bin/perk.js"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit -p .",
+    "lint:eslint": "eslint src",
+    "test:unit": "vitest run --root ../.. --project cli"
+  },
+  "dependencies": {
+    "get-tsconfig": "4.14.8"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/perk-server": ">=0.1.0 <0.2"
+  },
+  "devDependencies": {
+    "@priemskiyyy/perk": "workspace:*",
+    "@priemskiyyy/perk-server": "workspace:*",
+    "@priemskiyyy/relay": "file:../../vendor/priemskiyyy-relay.tgz",
+    "@priemskiyyy/dock": "file:../../vendor/priemskiyyy-dock.tgz"
+  },
+  "keywords": [
+    "entitlements",
+    "subscriptions",
+    "cli",
+    "paywall",
+    "testing",
+    "typescript",
+    "perk"
+  ]
+}
