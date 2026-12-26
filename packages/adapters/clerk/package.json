@@ -1,0 +1,62 @@
+{
+  "name": "@priemskiyyy/perk-clerk",
+  "version": "0.1.0",
+  "description": "Clerk Billing for perk: the features in the session token of the Clerk your application loaded.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/perk.git",
+    "directory": "packages/adapters/clerk"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/perk/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit -p .",
+    "lint:eslint": "eslint src",
+    "test:unit": "vitest run --root ../../.. --project clerk"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/perk": ">=0.1.0 <0.2",
+    "@clerk/shared": ">=4.0.0 <5"
+  },
+  "peerDependenciesMeta": {
+    "@clerk/shared": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@priemskiyyy/perk": "workspace:*"
+  },
+  "keywords": [
+    "clerk",
+    "billing",
+    "web",
+    "react-native",
+    "entitlements",
+    "subscriptions",
+    "typescript",
+    "perk",
+    "adapter"
+  ]
+}
