@@ -1,0 +1,61 @@
+{
+  "name": "@priemskiyyy/perk-recurly",
+  "version": "0.1.0",
+  "description": "Recurly entitlements for perk on the server: an account's customer permissions over the Recurly client you create.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/perk.git",
+    "directory": "packages/adapters/recurly"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/perk/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit -p .",
+    "lint:eslint": "eslint src",
+    "test:unit": "vitest run --root ../../.. --project recurly"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/perk": ">=0.1.0 <0.2",
+    "recurly": ">=4.0.0 <5"
+  },
+  "peerDependenciesMeta": {
+    "recurly": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@priemskiyyy/perk": "workspace:*"
+  },
+  "keywords": [
+    "recurly",
+    "server",
+    "node",
+    "entitlements",
+    "subscriptions",
+    "typescript",
+    "perk",
+    "adapter"
+  ]
+}
