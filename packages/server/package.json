@@ -1,0 +1,168 @@
+{
+  "name": "@priemskiyyy/perk-server",
+  "version": "0.1.0",
+  "description": "Who may use what, wherever they paid: RevenueCat, Adapty, Stripe, Polar, Paddle, Lemon Squeezy, Dodo Payments, Creem and Chargebee behind one typed answer on your server.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/perk.git",
+    "directory": "packages/server"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/perk/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./postgres": {
+      "types": "./dist/postgres.d.ts",
+      "import": "./dist/postgres.js",
+      "default": "./dist/postgres.js"
+    },
+    "./pg": {
+      "types": "./dist/pg.d.ts",
+      "import": "./dist/pg.js",
+      "default": "./dist/pg.js"
+    },
+    "./pglite": {
+      "types": "./dist/pglite.d.ts",
+      "import": "./dist/pglite.js",
+      "default": "./dist/pglite.js"
+    },
+    "./drizzle": {
+      "types": "./dist/drizzle.d.ts",
+      "import": "./dist/drizzle.js",
+      "default": "./dist/drizzle.js"
+    },
+    "./kysely": {
+      "types": "./dist/kysely.d.ts",
+      "import": "./dist/kysely.js",
+      "default": "./dist/kysely.js"
+    },
+    "./prisma": {
+      "types": "./dist/prisma.d.ts",
+      "import": "./dist/prisma.js",
+      "default": "./dist/prisma.js"
+    },
+    "./hono": {
+      "types": "./dist/hono.d.ts",
+      "import": "./dist/hono.js",
+      "default": "./dist/hono.js"
+    },
+    "./web": {
+      "types": "./dist/web.d.ts",
+      "import": "./dist/web.js",
+      "default": "./dist/web.js"
+    },
+    "./effect": {
+      "types": "./dist/effect.d.ts",
+      "import": "./dist/effect.js",
+      "default": "./dist/effect.js"
+    },
+    "./mock": {
+      "types": "./dist/mock.d.ts",
+      "import": "./dist/mock.js",
+      "default": "./dist/mock.js"
+    },
+    "./play": {
+      "types": "./dist/play.d.ts",
+      "import": "./dist/play.js",
+      "default": "./dist/play.js"
+    },
+    "./testing": {
+      "types": "./dist/testing.d.ts",
+      "import": "./dist/testing.js",
+      "default": "./dist/testing.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit -p .",
+    "lint:eslint": "eslint src",
+    "test:unit": "vitest run --root ../.. --project server"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/dock": ">=0.0.0 <0.2",
+    "@priemskiyyy/perk": ">=0.1.0 <0.2",
+    "@priemskiyyy/relay": ">=0.0.0 <0.2",
+    "drizzle-orm": ">=0.44.0 <1",
+    "effect": ">=4.2.0 <5",
+    "hono": ">=4.0.0 <6",
+    "kysely": ">=0.28.11 <1",
+    "vitest": ">=4 <6"
+  },
+  "peerDependenciesMeta": {
+    "drizzle-orm": {
+      "optional": true
+    },
+    "effect": {
+      "optional": true
+    },
+    "hono": {
+      "optional": true
+    },
+    "kysely": {
+      "optional": true
+    },
+    "vitest": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.4",
+    "@paddle/paddle-node-sdk": "3.13.0",
+    "@polar-sh/sdk": "1.9.0",
+    "@priemskiyyy/dock": "file:../../vendor/priemskiyyy-dock.tgz",
+    "@priemskiyyy/perk": "workspace:*",
+    "@priemskiyyy/perk-http": "workspace:*",
+    "@priemskiyyy/relay": "file:../../vendor/priemskiyyy-relay.tgz",
+    "@priemskiyyy/relay-postgres": "file:../../vendor/priemskiyyy-relay-postgres.tgz",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "@types/pg": "8.23.1",
+    "chargebee": "3.39.0",
+    "creem": "2.6.0",
+    "dodopayments": "2.68.0",
+    "drizzle-orm": "0.45.4",
+    "effect": "4.2.2",
+    "hono": "5.0.5",
+    "kysely": "0.29.10",
+    "pg": "8.23.1",
+    "postgres": "4.3.0",
+    "stripe": "23.4.0"
+  },
+  "keywords": [
+    "entitlements",
+    "subscriptions",
+    "access",
+    "limits",
+    "revenuecat",
+    "adapty",
+    "polar",
+    "stripe",
+    "paddle",
+    "lemonsqueezy",
+    "dodopayments",
+    "creem",
+    "chargebee",
+    "webhooks",
+    "server",
+    "typescript",
+    "perk"
+  ]
+}
