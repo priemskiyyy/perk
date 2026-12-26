@@ -1,0 +1,63 @@
+{
+  "name": "@priemskiyyy/perk-adapty",
+  "version": "0.1.0",
+  "description": "Adapty React Native access levels for perk: profile-bound access, managed identity and honest evidence, over the Adapty SDK you activate.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/perk.git",
+    "directory": "packages/adapters/adapty"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/perk/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit -p .",
+    "lint:eslint": "eslint src",
+    "test:unit": "vitest run --root ../../.. --project adapty"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/perk": ">=0.1.0 <0.2",
+    "react-native-adapty": ">=4.0.0 <5"
+  },
+  "peerDependenciesMeta": {
+    "react-native-adapty": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@priemskiyyy/perk": "workspace:*"
+  },
+  "keywords": [
+    "adapty",
+    "react-native-adapty",
+    "access-levels",
+    "entitlements",
+    "subscriptions",
+    "react-native",
+    "expo",
+    "typescript",
+    "perk",
+    "adapter"
+  ]
+}
