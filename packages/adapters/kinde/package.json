@@ -1,0 +1,62 @@
+{
+  "name": "@priemskiyyy/perk-kinde",
+  "version": "0.1.0",
+  "description": "Kinde billing entitlements for perk: what the plans of the signed-in user and their organization open, with amounts.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/perk.git",
+    "directory": "packages/adapters/kinde"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/perk/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit -p .",
+    "lint:eslint": "eslint src",
+    "test:unit": "vitest run --root ../../.. --project kinde"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/perk": ">=0.1.0 <0.2",
+    "@kinde/js-utils": ">=0.25.0 <1"
+  },
+  "peerDependenciesMeta": {
+    "@kinde/js-utils": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@priemskiyyy/perk": "workspace:*"
+  },
+  "keywords": [
+    "kinde",
+    "billing",
+    "web",
+    "react",
+    "entitlements",
+    "subscriptions",
+    "typescript",
+    "perk",
+    "adapter"
+  ]
+}
