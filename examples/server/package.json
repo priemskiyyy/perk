@@ -1,0 +1,47 @@
+{
+  "name": "example-server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm run \"/^dev:/\"",
+    "dev:server": "tsx watch src/dev.ts",
+    "dev:page": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit -p . && vite build",
+    "migrate": "tsx src/migrate.ts",
+    "start": "tsx src/main.ts",
+    "preview": "vite build && tsx src/dev.ts",
+    "lint:typescript": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@hono/node-server": "2.1.13",
+    "@phosphor-icons/react": "2.1.10",
+    "@polar-sh/sdk": "1.9.0",
+    "@priemskiyyy/dock": "file:../../vendor/priemskiyyy-dock.tgz",
+    "@priemskiyyy/perk": "workspace:*",
+    "@priemskiyyy/perk-devtools": "workspace:*",
+    "@priemskiyyy/perk-http": "workspace:*",
+    "@priemskiyyy/perk-react": "workspace:*",
+    "@priemskiyyy/perk-server": "workspace:*",
+    "@priemskiyyy/relay": "file:../../vendor/priemskiyyy-relay.tgz",
+    "@priemskiyyy/relay-postgres": "file:../../vendor/priemskiyyy-relay-postgres.tgz",
+    "clsx": "2.1.1",
+    "effect": "4.2.2",
+    "example-shared": "workspace:*",
+    "hono": "5.0.5",
+    "postgres": "4.3.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.4",
+    "@priemskiyyy/perk-cli": "workspace:*",
+    "@tailwindcss/vite": "4.3.3",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.7",
+    "tailwindcss": "4.3.3",
+    "tsx": "4.23.16",
+    "typescript": "5.8.3",
+    "vite": "8.3.0"
+  }
+}
