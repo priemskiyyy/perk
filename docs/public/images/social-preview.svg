@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#042f2e" />
+  <rect x="80" y="80" width="112" height="112" rx="32" fill="#134e4a" />
+  <circle cx="136" cy="136" r="30" fill="none" stroke="#2dd4bf" stroke-width="9" />
+  <path d="M122 137l10 10 20-21" fill="none" stroke="#f0fdfa" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="80" y="330" font-family="ui-sans-serif, system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="104" font-weight="700" fill="#f0fdfa">Perk</text>
+  <text x="80" y="404" font-family="ui-sans-serif, system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="40" fill="#99f6e4">Typed, reactive entitlement state for TypeScript</text>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="30">
+    <rect x="80" y="468" width="176" height="60" rx="30" fill="#1f2937" />
+    <text x="168" y="508" text-anchor="middle" fill="#d1d5db">unknown</text>
+    <rect x="276" y="468" width="176" height="60" rx="30" fill="#115e59" />
+    <text x="364" y="508" text-anchor="middle" fill="#ccfbf1">granted</text>
+    <rect x="472" y="468" width="160" height="60" rx="30" fill="#4c1d1d" />
+    <text x="552" y="508" text-anchor="middle" fill="#fecaca">denied</text>
+  </g>
+</svg>
