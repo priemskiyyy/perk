@@ -91,7 +91,7 @@ The documentation site lives in [`docs/`](docs): `pnpm dev:docs` serves it local
 
 ## Status
 
-Nothing is published yet, and the API may still change before the first release. The SDK adapters are tested against fakes that are typechecked against the real SDKs. Those for Stripe, Chargebee, Autumn, Kinde, OpenMeter, Recurly and Salable, and six shops of `perk-server`, are tested once more over the provider's real library, with a pretend server behind it. The RevenueCat REST adapter runs against a fake of its documented API. None has run on a device or against a provider's backend from this repository. `perk-server` and `perk-cli` also wait for [Relay](https://github.com/priemskiyyy/relay) and its Dock, which are not on npm yet.
+The API may still change between minor versions. The SDK adapters are tested against fakes that are typechecked against the real SDKs. Those for Stripe, Chargebee, Autumn, Kinde, OpenMeter, Recurly and Salable, and six shops of `perk-server`, are tested once more over the provider's real library, with a pretend server behind it. The RevenueCat REST adapter runs against a fake of its documented API. None has run on a device or against a provider's backend from this repository.
 
 ## Development
 

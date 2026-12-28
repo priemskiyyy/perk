@@ -51,4 +51,4 @@ There are more, for the web, Capacitor, Expo and the server: [Choose a provider]
 
 ## Versions
 
-Every package is `0.1`, and the adapters and the binding accept `@priemskiyyy/perk` `>=0.1.0 <0.2` as a peer. Install matching minor versions of all Perk packages. Nothing is published to npm yet, and the API may still change before the first release.
+Every package is `0.1`, and the adapters and the binding accept `@priemskiyyy/perk` `>=0.1.0 <0.2` as a peer. Install matching minor versions of all Perk packages. The API may still change between minor versions.
