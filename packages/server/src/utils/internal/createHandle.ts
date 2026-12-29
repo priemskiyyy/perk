@@ -26,6 +26,10 @@ const isLimitAnswer = (
   answer: EntitlementAnswer | LimitAnswer,
 ): answer is LimitAnswer => answer.access !== "granted" || "limit" in answer;
 
+/** `null` and `""` are less than a limit of 1, too, and would let everybody in. */
+const isCount = (used: unknown): used is number =>
+  typeof used === "number" && Number.isFinite(used) && used >= 0;
+
 const isPaid = ({ by }: OpenPlan) => by === "purchase" || by === "trial";
 
 const isPaused = ({ because, returns }: PastPlan, now: number) =>
@@ -77,7 +81,7 @@ export function createHandle<TTransaction>(
     );
   };
 
-  const check = async (name: string, counted?: { used: number }) => {
+  const check = async (name: string, counted?: { used: unknown }) => {
     const { features } = await state();
     const feature = Object.hasOwn(features, name) ? features[name] : undefined;
 
@@ -97,7 +101,15 @@ export function createHandle<TTransaction>(
       );
     }
 
-    return countAnswer(feature, counted.used);
+    const { used } = counted;
+
+    if (!isCount(used)) {
+      throw createConfigurationError(
+        `"${name}" needs \`used\` to be a number of at least 0, and not ${typeof used === "number" ? used : typeof used}.`,
+      );
+    }
+
+    return countAnswer(feature, used);
   };
 
   const owns = async (plan: string): Promise<Owns> => {

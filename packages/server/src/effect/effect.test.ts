@@ -65,6 +65,25 @@ describe("effect", () => {
     expect(await run(add(5))).toBe("5 of 5, or studio");
   });
 
+  test("without a count, a limit lets nobody in, and that is a defect", async () => {
+    const { need } = create();
+
+    const asked = [
+      // @ts-expect-error -- a column that is not there counts nothing.
+      need("widgets", { used: null }),
+      // @ts-expect-error -- without its count, a limit does not compile.
+      need("widgets"),
+    ];
+
+    for (const one of asked) {
+      const exit = await Effect.runPromiseExit(
+        Effect.provideService(one, CurrentUser, { id: "ada" }),
+      );
+
+      expect(Exit.hasDies(exit)).toBe(true);
+    }
+  });
+
   test("an outage is no no", async () => {
     const { need, run, adapters } = create();
 

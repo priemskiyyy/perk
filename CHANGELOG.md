@@ -22,6 +22,8 @@
 
 - **Breaking:** the body of a refusal from `need`, in `./hono` and in `./web`, has a `status` in the words of `check`, where it had a `code` of its own. `NOT_INCLUDED` is `plan`, `LIMIT_REACHED` is `limit` and `ACCESS_UNKNOWN` is `unknown`. The other fields and the 402 and 503 stay. To change over, write `refusal.status === "limit"` for `refusal.code === "LIMIT_REACHED"`.
 - An app that is installed already looks for `code` and does not find it. It lets nobody in, because your route does not run and the answer is still a 402 or a 503, but it cannot say why, and one that takes every unknown `code` for "not in your plan" shows a paywall during an outage. So first release an app that understands both, and update the server when most people have it.
+- **Breaking:** a count that is no finite number of at least 0 throws `INVALID_CONFIGURATION` with the name of the limit, in `check` and in every `need`. In 0.1.0, `null`, `""`, `false`, `[]` and a negative number were less than the limit and let everybody in, and so did `undefined` from `used` in `./hono`. If your count comes as text, as `count(*)` does from many clients of PostgreSQL, write `count(*)::int` or `Number(count)`.
+- `need("widgets")` without its count throws, too. It has never compiled, but where nobody compiles it let everybody in whose plan allows one.
 
 ## @priemskiyyy/perk-server 0.1.0 - 2026-12-28
 

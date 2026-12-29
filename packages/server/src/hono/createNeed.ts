@@ -18,11 +18,16 @@ export const createNeed =
   ): MiddlewareHandler<TEnv> =>
   async (context, next) => {
     const who = await owners(context);
-    const used = await counted?.used(context);
 
     const found = await findRefusal(
       { perk, owners: who },
-      { feature, counted: used === undefined ? undefined : { used } },
+      {
+        feature,
+        counted:
+          counted === undefined
+            ? undefined
+            : { used: await counted.used(context) },
+      },
     );
 
     if (found === null) {

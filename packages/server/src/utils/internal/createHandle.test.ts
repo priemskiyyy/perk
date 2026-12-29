@@ -1,9 +1,20 @@
-import { entitlement } from "@priemskiyyy/perk";
+import { entitlement, limit } from "@priemskiyyy/perk";
 import { expect, test } from "vitest";
 
 import { createContext } from "src/utils/internal/createContext";
 import { createHandle } from "src/utils/internal/createHandle";
 import { memory } from "src/utils/memory";
+
+const createAda = (most: number | "unlimited") => {
+  const context = createContext({
+    schema: { widgets: limit() },
+    plans: { free: { widgets: most } },
+    store: memory(),
+    adapters: {},
+  });
+
+  return createHandle(context, [{ type: "user", id: "ada" }]);
+};
 
 test.each(["gold", "toString"])("%s is no name of theirs", async (name) => {
   const context = createContext({
@@ -22,4 +33,34 @@ test.each(["gold", "toString"])("%s is no name of theirs", async (name) => {
     `There is no plan "${name}" to give.`,
   );
   expect((await ada.state()).plans).toEqual([]);
+});
+
+const amounts: (number | "unlimited")[] = [0, 1, "unlimited"];
+
+test.each([
+  undefined,
+  null,
+  false,
+  "0",
+  "5",
+  [[]],
+  10n,
+  -1,
+  Number.NaN,
+  Number.POSITIVE_INFINITY,
+])("%o is no count, whatever the plan allows", async (used) => {
+  for (const most of amounts) {
+    await expect(
+      // @ts-expect-error -- a row without a type can hold anything.
+      createAda(most).check("widgets", { used }),
+    ).rejects.toThrow('"widgets" needs `used` to be a number of at least 0');
+  }
+});
+
+test.each([0, 0.5])("%d is a count", async (used) => {
+  expect(await createAda(1).check("widgets", { used })).toMatchObject({
+    access: "granted",
+    used,
+    left: 1 - used,
+  });
 });

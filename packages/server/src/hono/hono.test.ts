@@ -87,6 +87,37 @@ describe("hono", () => {
     ]);
   });
 
+  test("without a count, a limit lets nobody in, and it is no paywall", async () => {
+    const { perk: server, jobs } = createTestPerk(perk);
+
+    const { need } = hono({
+      perk: server,
+      jobs,
+      owners: () => [{ type: "user", id: "ada" }],
+    });
+
+    const app = new Hono()
+      // @ts-expect-error -- a column that is not there counts nothing.
+      .get("/wrong", need("widgets", { used: () => undefined }), (context) =>
+        context.text("in"),
+      )
+      // @ts-expect-error -- without its count, a limit does not compile.
+      .get("/none", need("widgets"), (context) => context.text("in"))
+      .onError(({ message }, context) => context.text(message, 500));
+
+    const wrong = await app.request("/wrong");
+    const none = await app.request("/none");
+
+    expect([wrong.status, await wrong.text()]).toEqual([
+      500,
+      '"widgets" needs `used` to be a number of at least 0, and not undefined.',
+    ]);
+    expect([none.status, await none.text()]).toEqual([
+      500,
+      '"widgets" is a limit, and needs its count: { used }.',
+    ]);
+  });
+
   test("the checkout is done and its webhook is lost: one refresh lets them in, and `changed` hears of it", async () => {
     const { ask, adapters, customer, run, getStory } = create();
 

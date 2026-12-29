@@ -289,6 +289,8 @@ const { need, routes } = hono({
 
 It refuses in the words of `check`: `{ "status": "limit", "feature": "albums", "limit": 3, "used": 3, "plans": ["pro", "studio"] }`. The `status` is `plan` or `limit` (402) with the plans that would help, or `unknown` (503) when a shop never answered, which is no reason for a paywall. `need("albums")` without `used` does not compile, because it would let everybody in.
 
+A count that is no number of at least 0 is a mistake of your code, so `need` and `check` throw and name the limit, and nobody gets in. Many clients of PostgreSQL give `count(*)` as text: write `count(*)::int`.
+
 The client of Hono, `hc`, knows each no as well. Behind `response.status === 402`, `await response.json()` has the type of this refusal: its `status`, its `feature`, and the names of your plans.
 
 An app on a phone is older than your server for a while. Let it take every 402 for a no, and every 503 for "try again", also when it does not know the `status`.
