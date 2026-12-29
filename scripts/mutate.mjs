@@ -30,19 +30,24 @@ const run = (mode, projects, mutant) =>
         ...["--root", "."],
         ...["--config", "scripts/mutate.config.mjs"],
         ...["--maxWorkers", "1"],
-        ...["--bail", "1"],
+        ...(mutant === null ? ["--reporter", "minimal"] : ["--bail", "1"]),
         "--passWithNoTests",
         ...projects.flatMap((project) => ["--project", project]),
       ],
       {
         cwd: workspace,
         env: { ...process.env, PERK_MUTANT: JSON.stringify(mutant) },
-        stdio: "ignore",
+        // Nobody expects a red test before a mistake is planted, so it says its name.
+        stdio: mutant === null ? "inherit" : "ignore",
         detached: true,
       },
     );
 
     const timer = setTimeout(() => {
+      if (mutant === null) {
+        console.error(`${projects.join()} took over ${PATIENCE / 1_000} s.`);
+      }
+
       process.kill(-child.pid, "SIGKILL");
     }, PATIENCE);
 
