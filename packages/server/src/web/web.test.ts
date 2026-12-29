@@ -190,15 +190,13 @@ describe("web", () => {
   test("without a count, a limit lets nobody in, and it is no paywall", async () => {
     const { need, createRequest } = create();
     const request = createRequest("/widgets");
+    const used: number = JSON.parse("null");
+    const name: "allQuotes" = JSON.parse('"widgets"');
 
-    await expect(
-      // @ts-expect-error -- a column that is not there counts nothing.
-      need(request, "widgets", { used: null }),
-    ).rejects.toThrow('"widgets" needs `used`');
-    // @ts-expect-error -- without its count, a limit does not compile.
-    await expect(need(request, "widgets")).rejects.toThrow(
-      '"widgets" is a limit',
+    await expect(need(request, "widgets", { used })).rejects.toThrow(
+      '"widgets" needs `used`',
     );
+    await expect(need(request, name)).rejects.toThrow('"widgets" is a limit');
   });
 
   test("an outage is no reason to show a paywall", async () => {

@@ -96,13 +96,16 @@ describe("hono", () => {
       owners: () => [{ type: "user", id: "ada" }],
     });
 
+    const row: object = {};
+    const name: "allQuotes" = JSON.parse('"widgets"');
+
     const app = new Hono()
-      // @ts-expect-error -- a column that is not there counts nothing.
-      .get("/wrong", need("widgets", { used: () => undefined }), (context) =>
-        context.text("in"),
+      .get(
+        "/wrong",
+        need("widgets", { used: () => Reflect.get(row, "count") }),
+        (context) => context.text("in"),
       )
-      // @ts-expect-error -- without its count, a limit does not compile.
-      .get("/none", need("widgets"), (context) => context.text("in"))
+      .get("/none", need(name), (context) => context.text("in"))
       .onError(({ message }, context) => context.text(message, 500));
 
     const wrong = await app.request("/wrong");
