@@ -22,5 +22,7 @@ export default defineConfig({
   dts: true,
   clean: true,
   deps: { onlyBundle: ["@priemskiyyy/noon"] },
+  // Its license has to go along with every copy.
+  copy: [{ from: "node_modules/@priemskiyyy/noon/LICENSE", to: "dist/noon" }],
   sourcemap: true,
 });
