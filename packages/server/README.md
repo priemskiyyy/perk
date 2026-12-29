@@ -18,7 +18,7 @@ pnpm add @priemskiyyy/perk @priemskiyyy/perk-server @priemskiyyy/relay @priemski
 
 It runs on [Relay](https://github.com/priemskiyyy/relay), which keeps the jobs, with `relay-postgres` in your PostgreSQL, and on [Dock](https://github.com/priemskiyyy/dock), which checks the webhooks.
 
-Then the client of your shop: `stripe`, `@polar-sh/sdk` 1.x, `@paddle/paddle-node-sdk`, `dodopayments`, `creem` or `chargebee`. RevenueCat, Adapty and Lemon Squeezy need none. `hono` 4 or 5 and `effect` 4.2 are only for the entries of these names, and so are the clients of your [database](#the-table).
+Then the client of your shop: `stripe`, `@polar-sh/sdk` 1.x, `@paddle/paddle-node-sdk`, `dodopayments`, `creem` or `chargebee`. RevenueCat, Adapty and Lemon Squeezy need none. `hono` 4 or 5 and `effect` 4.2 are only for the entries of these names, and `relay-postgres` is only for [`./postgres`](#the-table).
 
 ## Say what you sell
 
@@ -46,8 +46,8 @@ import { PerkServer, polar, revenuecat } from "@priemskiyyy/perk-server";
 import { postgres } from "@priemskiyyy/perk-server/postgres";
 
 import { env } from "src/env";
+import { jobs } from "src/jobs";
 import { schema } from "src/schema";
-import { sql } from "src/sql";
 
 export const perk = new PerkServer({
   schema,
@@ -56,7 +56,7 @@ export const perk = new PerkServer({
     pro: { filters: true, albums: 50 },
     studio: { includes: ["pro"], hdExport: true, albums: "unlimited" },
   },
-  store: postgres({ sql }),
+  store: postgres({ store: jobs }),
   owners: ["user", "team"],
   adapters: {
     phone: revenuecat({
@@ -172,13 +172,11 @@ export const createRelay = <TTransaction>({
 <!-- examples/server/src/relay.ts -->
 
 ```ts
-import { postgres } from "@priemskiyyy/relay-postgres";
-
 import { createRelay } from "src/createRelay";
+import { jobs } from "src/jobs";
 import { perk } from "src/perk";
-import { sql } from "src/sql";
 
-export const relay = createRelay({ perk, store: postgres({ sql }) });
+export const relay = createRelay({ perk, store: jobs });
 ```
 
 and `changed` into your worker:
@@ -424,7 +422,21 @@ if (status === 401) {
 
 ## The table
 
-`tables` from `./postgres` is the SQL of one table, `access`, with one row for each owner. Put it into your migrations, in the same database as Relay's jobs:
+Access and jobs live in one database, and a change is saved together with the jobs that tell of it. So Perk has no client of its own. It asks through the store of Relay, which takes postgres.js, Bun, `pg`, Kysely, Drizzle, Prisma, PGlite and [any other](https://github.com/priemskiyyy/relay/blob/main/docs/postgres.md):
+
+<!-- examples/server/src/jobs.ts -->
+
+```ts
+import { postgres } from "@priemskiyyy/relay-postgres";
+
+import { sql } from "src/sql";
+
+export const jobs = postgres({ sql });
+```
+
+**Give this one store to both**, to Relay as it is and to Perk as `postgres({ store: jobs })` from `./postgres`. With two stores over two databases a change would be saved in the wrong one, and no type can see that.
+
+`tables` from `./postgres` is the SQL of one table, `access`, with one row for each owner. Put it into your migrations, beside the one of Relay:
 
 <!-- examples/server/src/migrate.ts -->
 
@@ -432,17 +444,6 @@ if (status === 401) {
 await sql.unsafe(tables);
 await sql.unsafe(schema);
 ```
-
-| Entry        | Store                                                | The transaction it shares with Relay |
-| ------------ | ---------------------------------------------------- | ------------------------------------ |
-| `./postgres` | `postgres({ sql })`, for postgres.js and Bun         | the `sql` of `sql.begin`             |
-| `./pg`       | `pg({ pool })`                                       | the client                           |
-| `./pglite`   | `pglite({ db })`                                     | the `tx`                             |
-| `./drizzle`  | `drizzle({ db })`, over any PostgreSQL driver of it  | the `tx`                             |
-| `./kysely`   | `kysely({ db })`. Its plugins do not touch the table | the `trx`                            |
-| `./prisma`   | `prisma({ db })`                                     | the `tx`                             |
-
-Every entry has `tables`, too. **Give Relay's store the same client or pool**: both save in one transaction, and no type can see it when they are two. For every other one there is `postgres({ driver })`, with the two functions of a [`Driver`](src/types/Driver.ts).
 
 **Prisma removes tables that it does not know.** Tell it in `prisma.config.ts` that these two are not its own, or the next migration drops them:
 
@@ -663,7 +664,7 @@ The adapters run against fakes that were written from the declarations of the SD
 
 ## Tests
 
-Every adapter passes the conformance suite. Random lives of customers, with lost webhooks and outages, are compared with a judge of their own. The stores run against a real PostgreSQL, with races between processes, and each client was tried there. The packed package went through a purchase, from the webhook to `changed`, in Node 22, Bun 1.4, Deno 2.9 and the `workerd` of Cloudflare, without `nodejs_compat`. In Bun its own SQL kept the rows. The samples on this page are files of [the example](../../examples/server), which has its own tests and runs in Chromium.
+Every adapter passes the conformance suite. Random lives of customers, with lost webhooks and outages, are compared with a judge of their own. The stores run against a real PostgreSQL, with races between processes, and each client was tried there. The packed package went through a purchase, from the webhook to `changed`, in Node 22, Bun 1.5, Deno 2.9 and the `workerd` of Cloudflare, without `nodejs_compat`. In Bun its own SQL kept the rows. The samples on this page are files of [the example](../../examples/server), which has its own tests and runs in Chromium.
 
 ## License
 

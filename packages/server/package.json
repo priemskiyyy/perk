@@ -34,31 +34,6 @@
       "import": "./dist/postgres.js",
       "default": "./dist/postgres.js"
     },
-    "./pg": {
-      "types": "./dist/pg.d.ts",
-      "import": "./dist/pg.js",
-      "default": "./dist/pg.js"
-    },
-    "./pglite": {
-      "types": "./dist/pglite.d.ts",
-      "import": "./dist/pglite.js",
-      "default": "./dist/pglite.js"
-    },
-    "./drizzle": {
-      "types": "./dist/drizzle.d.ts",
-      "import": "./dist/drizzle.js",
-      "default": "./dist/drizzle.js"
-    },
-    "./kysely": {
-      "types": "./dist/kysely.d.ts",
-      "import": "./dist/kysely.js",
-      "default": "./dist/kysely.js"
-    },
-    "./prisma": {
-      "types": "./dist/prisma.d.ts",
-      "import": "./dist/prisma.js",
-      "default": "./dist/prisma.js"
-    },
     "./hono": {
       "types": "./dist/hono.d.ts",
       "import": "./dist/hono.js",
@@ -100,23 +75,19 @@
     "@priemskiyyy/dock": ">=0.1.0 <0.2",
     "@priemskiyyy/perk": ">=0.1.0 <0.2",
     "@priemskiyyy/relay": ">=0.1.0 <0.2",
-    "drizzle-orm": ">=0.44.0 <1",
+    "@priemskiyyy/relay-postgres": ">=0.1.1 <0.2",
     "effect": ">=4.2.0 <5",
     "hono": ">=4.0.0 <6",
-    "kysely": ">=0.28.11 <1",
     "vitest": ">=4 <6"
   },
   "peerDependenciesMeta": {
-    "drizzle-orm": {
+    "@priemskiyyy/relay-postgres": {
       "optional": true
     },
     "effect": {
       "optional": true
     },
     "hono": {
-      "optional": true
-    },
-    "kysely": {
       "optional": true
     },
     "vitest": {
@@ -131,8 +102,8 @@
     "@priemskiyyy/noon": "0.1.0",
     "@priemskiyyy/perk": "workspace:*",
     "@priemskiyyy/perk-http": "workspace:*",
-    "@priemskiyyy/relay": "0.1.0",
-    "@priemskiyyy/relay-postgres": "0.1.0",
+    "@priemskiyyy/relay": "0.1.1",
+    "@priemskiyyy/relay-postgres": "0.1.1",
     "@prisma/adapter-pg": "7.10.1",
     "@prisma/client": "7.10.1",
     "@types/pg": "8.23.1",

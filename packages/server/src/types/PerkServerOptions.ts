@@ -29,7 +29,7 @@ import type { ServerAdapters } from "src/types/ServerAdapters";
  * const perk = new PerkServer({
  *   schema,
  *   plans: { free: { allQuotes: false }, premium: { allQuotes: true } },
- *   store: postgres({ sql }),
+ *   store: postgres({ store: jobs }),
  *   adapters: { web: polar({ sdk, webhook, plans: { premium } }) },
  * });
  * ```

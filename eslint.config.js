@@ -115,7 +115,7 @@ export default tseslint.config(
       "packages/adapters/*/src/index.ts",
       "packages/core/src/mock.ts",
       "packages/core/src/testing.ts",
-      "packages/server/src/{drizzle,effect,hono,kysely,mock,pg,pglite,play,postgres,prisma,testing,web}.ts",
+      "packages/server/src/{effect,hono,mock,play,postgres,testing,web}.ts",
     ],
     rules: {
       "no-restricted-syntax": [

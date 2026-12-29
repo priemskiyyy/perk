@@ -3,8 +3,8 @@ import { PerkServer, polar, revenuecat } from "@priemskiyyy/perk-server";
 import { postgres } from "@priemskiyyy/perk-server/postgres";
 
 import { env } from "src/env";
+import { jobs } from "src/jobs";
 import { schema } from "src/schema";
-import { sql } from "src/sql";
 
 export const perk = new PerkServer({
   schema,
@@ -13,7 +13,7 @@ export const perk = new PerkServer({
     pro: { filters: true, albums: 50 },
     studio: { includes: ["pro"], hdExport: true, albums: "unlimited" },
   },
-  store: postgres({ sql }),
+  store: postgres({ store: jobs }),
   owners: ["user", "team"],
   adapters: {
     phone: revenuecat({

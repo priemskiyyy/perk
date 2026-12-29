@@ -37,12 +37,7 @@ import * as serverEffect from "@priemskiyyy/perk-server/effect";
 import * as serverHono from "@priemskiyyy/perk-server/hono";
 import * as serverMock from "@priemskiyyy/perk-server/mock";
 import * as serverPlay from "@priemskiyyy/perk-server/play";
-import * as serverDrizzle from "@priemskiyyy/perk-server/drizzle";
-import * as serverKysely from "@priemskiyyy/perk-server/kysely";
-import * as serverPg from "@priemskiyyy/perk-server/pg";
-import * as serverPglite from "@priemskiyyy/perk-server/pglite";
 import * as serverPostgres from "@priemskiyyy/perk-server/postgres";
-import * as serverPrisma from "@priemskiyyy/perk-server/prisma";
 import * as serverWeb from "@priemskiyyy/perk-server/web";
 
 const surfaces = [
@@ -116,12 +111,7 @@ const surfaces = [
   [serverHono, ["hono"]],
   [serverMock, ["createMockAdapter", "createTestPerk", "customers"]],
   [serverPlay, ["createPlayground"]],
-  [serverDrizzle, ["drizzle", "tables"]],
-  [serverKysely, ["kysely", "tables"]],
-  [serverPg, ["pg", "tables"]],
-  [serverPglite, ["pglite", "tables"]],
   [serverPostgres, ["postgres", "tables"]],
-  [serverPrisma, ["prisma", "tables"]],
   [serverWeb, ["web"]],
   [stigg, ["stigg"]],
   [stiggNode, ["stiggNode"]],

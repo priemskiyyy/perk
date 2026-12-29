@@ -1,3 +1,5 @@
+import type { Driver } from "@priemskiyyy/relay-postgres";
+import { postgres as createJobs } from "@priemskiyyy/relay-postgres";
 import type { TransactionSql } from "postgres";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 
@@ -6,7 +8,6 @@ import { postgres } from "src/postgres/postgres";
 import { tables } from "src/postgres/tables";
 import { testAccessStore } from "src/testing/testAccessStore";
 import type { AccessRow } from "src/types/AccessRow";
-import type { Driver } from "src/types/Driver";
 
 type Database = Awaited<ReturnType<typeof openDatabase>>;
 
@@ -61,18 +62,20 @@ const createFixture =
 
 testAccessStore({
   name: "postgres.js",
-  create: createFixture((sql) => postgres({ sql })),
+  create: createFixture((sql) => postgres({ store: createJobs({ sql }) })),
 });
 
 testAccessStore({
   name: "postgres with a driver of yours",
-  create: createFixture((sql) => postgres({ driver: createDriver(sql) })),
+  create: createFixture((sql) =>
+    postgres({ store: createJobs({ driver: createDriver(sql) }) }),
+  ),
 });
 
 describe("postgres", () => {
   test("the table can be made again, and nothing is lost", async () => {
     const sql = getDatabase();
-    const store = postgres({ sql });
+    const store = postgres({ store: createJobs({ sql }) });
 
     await store.change("ada", () => row, null);
     await sql.unsafe(tables);
@@ -81,7 +84,7 @@ describe("postgres", () => {
   });
 
   test("whoever is forgotten while somebody else changes them is not half there", async () => {
-    const store = postgres({ sql: getDatabase() });
+    const store = postgres({ store: createJobs({ sql: getDatabase() }) });
 
     await Promise.all(
       Array.from({ length: 40 }, async (_, index) => {
@@ -100,7 +103,7 @@ describe("postgres", () => {
 
   test("a change of two in one transaction waits for the other one", async () => {
     const sql = getDatabase();
-    const store = postgres({ sql });
+    const store = postgres({ store: createJobs({ sql }) });
     const order: string[] = [];
 
     const { second } = await sql.begin(async (transaction) => {
