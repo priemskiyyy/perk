@@ -25,6 +25,10 @@
 - **Breaking:** a count that is no finite number of at least 0 throws `INVALID_CONFIGURATION` with the name of the limit, in `check` and in every `need`. In 0.1.0, `null`, `""`, `false`, `[]` and a negative number were less than the limit and let everybody in, and so did `undefined` from `used` in `./hono`. If your count comes as text, as `count(*)` does from many clients of PostgreSQL, write `count(*)::int` or `Number(count)`.
 - `need("widgets")` without its count throws, too. It has never compiled, but where nobody compiles it let everybody in whose plan allows one.
 
+## @priemskiyyy/perk-cli 0.1.1 - Unreleased
+
+- Takes `@priemskiyyy/perk-server` 0.2, too.
+
 ## @priemskiyyy/perk-server 0.1.0 - 2026-12-28
 
 - First release. `PerkServer` answers who may use what, wherever they paid: plans over one schema, and one adapter for each shop. `free` names everything, a plan says what it adds, and `includes` takes another one with it.
