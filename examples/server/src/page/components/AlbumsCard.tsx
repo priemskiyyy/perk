@@ -12,11 +12,11 @@ const formatPlans = (plans: readonly string[]) =>
   plans.length === 0 ? "No plan has it." : `Try ${plans.join(" or ")}.`;
 
 const formatRefusal = (refusal: Refusal): string => {
-  if (refusal.code === "ACCESS_UNKNOWN") {
+  if (refusal.status === "unknown") {
     return "A shop does not answer. Please try again in a moment.";
   }
 
-  if (refusal.code === "LIMIT_REACHED") {
+  if (refusal.status === "limit") {
     return `You have ${refusal.used} of ${refusal.limit}. ${formatPlans(refusal.plans)}`;
   }
 

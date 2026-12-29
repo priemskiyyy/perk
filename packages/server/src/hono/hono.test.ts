@@ -69,7 +69,7 @@ describe("hono", () => {
     expect(await ask("/quotes")).toEqual([
       402,
       {
-        code: "NOT_INCLUDED",
+        status: "plan",
         feature: "allQuotes",
         plans: ["premium", "studio"],
       },
@@ -78,7 +78,7 @@ describe("hono", () => {
     expect(await ask("/widgets", post)).toEqual([
       402,
       {
-        code: "LIMIT_REACHED",
+        status: "limit",
         feature: "widgets",
         limit: 1,
         used: 1,
@@ -162,7 +162,7 @@ describe("hono", () => {
 
     expect(await ask("/quotes")).toEqual([
       503,
-      { code: "ACCESS_UNKNOWN", feature: "allQuotes" },
+      { status: "unknown", feature: "allQuotes" },
     ]);
   });
 

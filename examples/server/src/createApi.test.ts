@@ -73,7 +73,7 @@ describe("the server of Lumen", () => {
 
     expect(refused.status).toBe(402);
     expect(await refused.json()).toEqual({
-      code: "LIMIT_REACHED",
+      status: "limit",
       feature: "albums",
       limit: 3,
       used: 3,

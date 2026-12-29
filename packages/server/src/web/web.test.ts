@@ -166,13 +166,13 @@ describe("web", () => {
 
     expect(quotes?.status).toBe(402);
     expect(await quotes?.json()).toEqual({
-      code: "NOT_INCLUDED",
+      status: "plan",
       feature: "allQuotes",
       plans: ["premium", "studio"],
     });
     expect(widgets?.status).toBe(402);
     expect(await widgets?.json()).toEqual({
-      code: "LIMIT_REACHED",
+      status: "limit",
       feature: "widgets",
       limit: 1,
       used: 1,
@@ -197,7 +197,7 @@ describe("web", () => {
 
     expect(refused?.status).toBe(503);
     expect(await refused?.json()).toEqual({
-      code: "ACCESS_UNKNOWN",
+      status: "unknown",
       feature: "allQuotes",
     });
   });

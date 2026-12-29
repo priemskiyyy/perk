@@ -7,6 +7,8 @@ import { hono } from "src/hono/hono";
 import { createTestPerk } from "src/mock/createTestPerk";
 import { perk } from "src/shop.fixture";
 import type { schema } from "src/shop.fixture";
+import type { CountedAnswer } from "src/types/CountedAnswer";
+import type { Refusal } from "src/types/Refusal";
 
 type Env = { Variables: { user: { id: string } } };
 
@@ -45,20 +47,28 @@ type NewWidget<TStatus extends 201 | 402 | 503> = InferResponseType<
 >;
 
 expectTypeOf<Quotes<200>>().toEqualTypeOf<{ all: boolean }>();
-expectTypeOf<Quotes<402>["code"]>().toEqualTypeOf<"NOT_INCLUDED">();
+expectTypeOf<Quotes<402>["status"]>().toEqualTypeOf<"plan">();
 expectTypeOf<Quotes<402>["feature"]>().toEqualTypeOf<"allQuotes">();
 expectTypeOf<Quotes<402>["plans"]>().toEqualTypeOf<
   readonly ("premium" | "studio")[]
 >();
 expectTypeOf<Quotes<503>>().toEqualTypeOf<{
-  readonly code: "ACCESS_UNKNOWN";
+  readonly status: "unknown";
   readonly feature: "allQuotes";
 }>();
-expectTypeOf<NewWidget<402>["code"]>().toEqualTypeOf<
-  "LIMIT_REACHED" | "NOT_INCLUDED"
->();
+expectTypeOf<NewWidget<402>["status"]>().toEqualTypeOf<"limit" | "plan">();
 expectTypeOf<NewWidget<402>["feature"]>().toEqualTypeOf<"widgets">();
 expectTypeOf<NewWidget<503>["feature"]>().toEqualTypeOf<"widgets">();
+
+type Denied = Extract<CountedAnswer, { readonly access: "denied" }>;
+
+// The app hears the words that `check` says on the server.
+expectTypeOf<Refusal["status"]>().toEqualTypeOf<
+  Denied["because"] | "unknown"
+>();
+
+// @ts-expect-error -- a no has a status, and no code.
+export type Code = Refusal["code"];
 
 export const wrapped = <TFeature extends EntitlementKey<typeof schema>>(
   feature: TFeature,

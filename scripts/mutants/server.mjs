@@ -619,9 +619,15 @@ export const SERVER_MUTANTS = [
   },
   {
     file: "packages/server/src/utils/internal/findRefusal.ts",
-    find: "ACCESS_UNKNOWN: 503",
-    replace: "ACCESS_UNKNOWN: 402",
+    find: "unknown: 503",
+    replace: "unknown: 402",
     describes: "an outage is a paywall",
+  },
+  {
+    file: "packages/server/src/utils/internal/createRefusal.ts",
+    find: "status: because",
+    replace: 'status: "plan"',
+    describes: "a full limit says that no plan of theirs has it",
   },
   {
     file: "packages/server/src/utils/internal/getNextLook.ts",

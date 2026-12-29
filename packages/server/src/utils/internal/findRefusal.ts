@@ -4,10 +4,10 @@ import type { Refusal } from "src/types/Refusal";
 import { checkFeature } from "src/utils/internal/checkFeature";
 import { createRefusal } from "src/utils/internal/createRefusal";
 
-const STATUS: Readonly<Record<Refusal["code"], 402 | 503>> = {
-  NOT_INCLUDED: 402,
-  LIMIT_REACHED: 402,
-  ACCESS_UNKNOWN: 503,
+const STATUS: Readonly<Record<Refusal["status"], 402 | 503>> = {
+  plan: 402,
+  limit: 402,
+  unknown: 503,
 };
 
 export const findRefusal = async (
@@ -22,5 +22,5 @@ export const findRefusal = async (
 
   const refusal = createRefusal(asked.feature, answer);
 
-  return { refusal, status: STATUS[refusal.code] };
+  return { refusal, status: STATUS[refusal.status] };
 };
