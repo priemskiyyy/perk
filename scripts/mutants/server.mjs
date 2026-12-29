@@ -7,7 +7,7 @@ export const SERVER_MUTANTS = [
   },
   {
     file: "packages/server/src/hono/createNeed.ts",
-    find: "used === undefined ? undefined : { used }",
+    find: "{ used: await counted.used(context) }",
     replace: "undefined",
     describes: "the amount that is used is forgotten",
   },
@@ -228,6 +228,24 @@ export const SERVER_MUTANTS = [
     find: "if (used < limit) {",
     replace: "if (used <= limit) {",
     describes: "one more than the limit is allowed",
+  },
+  {
+    file: "packages/server/src/utils/internal/checkFeature.ts",
+    find: '"limit" in answer',
+    replace: "false",
+    describes: "a limit without its count lets everybody in",
+  },
+  {
+    file: "packages/server/src/utils/internal/createHandle.ts",
+    find: "if (!isCount(used)) {",
+    replace: "if (used === undefined) {",
+    describes: "null is less than every limit",
+  },
+  {
+    file: "packages/server/src/utils/internal/createHandle.ts",
+    find: " && used >= 0",
+    replace: "",
+    describes: "a count below zero makes room",
   },
   {
     file: "packages/server/src/utils/internal/createAccessPart.ts",

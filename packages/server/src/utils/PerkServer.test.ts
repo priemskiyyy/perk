@@ -500,15 +500,6 @@ describe("somebody", () => {
     });
   });
 
-  test("a count that is no number lets nobody in", async () => {
-    const ada = createTestPerk(perk).customer("ada");
-
-    expect(await ada.check("widgets", { used: Number.NaN })).toMatchObject({
-      access: "denied",
-      because: "limit",
-    });
-  });
-
   test("an account that moves to somebody else changes both", async () => {
     const app = createTestPerk(perk);
     const ada = app.customer("ada");
