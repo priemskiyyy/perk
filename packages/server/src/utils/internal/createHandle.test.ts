@@ -48,12 +48,15 @@ test.each([
   -1,
   Number.NaN,
   Number.POSITIVE_INFINITY,
-])("%o is no count, whatever the plan allows", async (used) => {
+])("%o is no count, whatever the plan allows", async (count) => {
+  // A row without a type can hold anything.
+  const row: object = { count };
+  const used: number = Reflect.get(row, "count");
+
   for (const most of amounts) {
-    await expect(
-      // @ts-expect-error -- a row without a type can hold anything.
-      createAda(most).check("widgets", { used }),
-    ).rejects.toThrow('"widgets" needs `used` to be a number of at least 0');
+    await expect(createAda(most).check("widgets", { used })).rejects.toThrow(
+      '"widgets" needs `used` to be a number of at least 0',
+    );
   }
 });
 

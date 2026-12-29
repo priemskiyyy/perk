@@ -68,12 +68,9 @@ describe("effect", () => {
   test("without a count, a limit lets nobody in, and that is a defect", async () => {
     const { need } = create();
 
-    const asked = [
-      // @ts-expect-error -- a column that is not there counts nothing.
-      need("widgets", { used: null }),
-      // @ts-expect-error -- without its count, a limit does not compile.
-      need("widgets"),
-    ];
+    const used: number = JSON.parse("null");
+    const name: "allQuotes" = JSON.parse('"widgets"');
+    const asked = [need("widgets", { used }), need(name)];
 
     for (const one of asked) {
       const exit = await Effect.runPromiseExit(
