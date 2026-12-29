@@ -202,6 +202,11 @@ try {
 
       assert(packed.files.some((file) => file.path === "README.md"));
       assert(packed.files.some((file) => file.path === "LICENSE"));
+      assert(
+        !manifest.devDependencies?.["@priemskiyyy/noon"] ||
+          packed.files.some((file) => file.path === "dist/noon/LICENSE"),
+        `${manifest.name} bundles Noon without its license.`,
+      );
       assert(!packed.files.some((file) => file.path.startsWith("src/")));
       assert(
         !packed.files.some((file) =>
