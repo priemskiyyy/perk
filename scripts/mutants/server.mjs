@@ -68,7 +68,7 @@ export const SERVER_MUTANTS = [
   },
   {
     file: "packages/server/src/play/parseShops.ts",
-    find: "(every === undefined || every === null || isDuration(every)) &&",
+    find: "(every === undefined || every === null || is.duration(every)) &&",
     replace: "",
     describes: "a period may be anything",
   },
@@ -192,6 +192,12 @@ export const SERVER_MUTANTS = [
     find: "askPg(transaction ?? db",
     replace: "askPg(db",
     describes: "PGlite ignores the transaction",
+  },
+  {
+    file: "packages/server/src/utils/common/toMilliseconds.ts",
+    find: "!is.duration(duration)",
+    replace: 'duration === "0s"',
+    describes: "a wrong duration is told as an error of somebody else",
   },
   {
     file: "packages/server/src/utils/internal/askUnlessMissing.ts",

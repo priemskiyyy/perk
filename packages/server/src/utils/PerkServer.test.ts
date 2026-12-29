@@ -1,4 +1,5 @@
 import { entitlement, limit, PerkError } from "@priemskiyyy/perk";
+import type { Duration } from "@priemskiyyy/relay";
 import { describe, expect, test } from "vitest";
 
 import { createMockAdapter } from "src/mock/createMockAdapter";
@@ -762,9 +763,15 @@ describe("what cannot work is told at the start", () => {
     ).toThrow('a whole number or "unlimited" for the limit "widgets"');
   });
 
-  test("a duration that is none", () => {
-    expect(() => perk.with({ lateRenewal: `${Number.NaN}d` })).toThrow(
-      '"NaNd" is not a duration.',
-    );
-  });
+  test.each<Duration>([`${Number.NaN}d`, "-5s", "99999999999999999999d"])(
+    "a duration that is none, such as %s",
+    (lateRenewal) => {
+      expect(() => perk.with({ lateRenewal })).toThrow(
+        expect.objectContaining({
+          code: "INVALID_CONFIGURATION",
+          message: `"${lateRenewal}" is not a duration. Write "90s", "5m", "1h" or "30d".`,
+        }),
+      );
+    },
+  );
 });

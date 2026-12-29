@@ -112,6 +112,7 @@ describe("perk play", () => {
     ["--family", "somebody in their family pays"],
     ["--test", "with test money"],
     ["--every 365d", "they pay"],
+    ["--every 1.5h", "they pay"],
   ])("she buys with %s", async (words, message) => {
     const { said } = await openApp().run(`play ada buy studio ${words}`);
 
@@ -129,6 +130,7 @@ describe("perk play", () => {
     ["play ada buy studio --at phone", "phone does not sell studio"],
     ["play ada buy studio --at kiosk", "kiosk does not sell studio"],
     ["play ada buy studio --every month", "is no time"],
+    ["play ada buy studio --trial 1w", "is no time"],
     ["play ada buy studio --every 1d --for-ever", "Either --every or"],
     ["play ada payment.fail", "has bought nothing"],
     ["play ada payment.fail --of premium", "has bought no premium"],

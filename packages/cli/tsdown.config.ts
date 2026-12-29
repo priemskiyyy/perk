@@ -8,5 +8,6 @@ export default defineConfig({
   fixedExtension: false,
   dts: false,
   clean: true,
+  deps: { onlyBundle: ["@priemskiyyy/noon"] },
   sourcemap: false,
 });
