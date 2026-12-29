@@ -8,7 +8,7 @@ Who may use what, wherever they paid. People buy at RevenueCat or Adapty on the 
 - **You hear each change once**, so nobody gets two welcome letters.
 - **You can try it all without an account anywhere.** A [playground](#a-playground) and a [test server](#testing) speak like the real shops.
 
-Version 0.1.0 is a preview. APIs may change before 1.0. See [what was not checked](#what-was-not-checked) before you rely on it.
+Version 0.2.0 is a preview. APIs may change before 1.0. See [what was not checked](#what-was-not-checked) before you rely on it.
 
 ## Installation
 
@@ -16,7 +16,7 @@ Version 0.1.0 is a preview. APIs may change before 1.0. See [what was not checke
 pnpm add @priemskiyyy/perk @priemskiyyy/perk-server @priemskiyyy/relay @priemskiyyy/relay-postgres @priemskiyyy/dock
 ```
 
-It runs on [Relay](https://github.com/priemskiyyy/relay), which keeps the jobs, with `relay-postgres` in your PostgreSQL, and on [Dock](https://www.npmjs.com/package/@priemskiyyy/dock), which checks the webhooks.
+It runs on [Relay](https://github.com/priemskiyyy/relay), which keeps the jobs, with `relay-postgres` in your PostgreSQL, and on [Dock](https://github.com/priemskiyyy/dock), which checks the webhooks.
 
 Then the client of your shop: `stripe`, `@polar-sh/sdk` 1.x, `@paddle/paddle-node-sdk`, `dodopayments`, `creem` or `chargebee`. RevenueCat, Adapty and Lemon Squeezy need none. `hono` 4 or 5 and `effect` 4.2 are only for the entries of these names, and so are the clients of your [database](#the-table).
 
