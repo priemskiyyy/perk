@@ -43,8 +43,8 @@
   "devDependencies": {
     "@priemskiyyy/perk": "workspace:*",
     "@priemskiyyy/perk-server": "workspace:*",
-    "@priemskiyyy/relay": "file:../../vendor/priemskiyyy-relay.tgz",
-    "@priemskiyyy/dock": "file:../../vendor/priemskiyyy-dock.tgz"
+    "@priemskiyyy/relay": "0.1.0",
+    "@priemskiyyy/dock": "0.1.0"
   },
   "keywords": [
     "entitlements",

@@ -148,8 +148,12 @@ const getProviderSdks = ({ group, manifest }, file) => {
 const findPackage = (name) =>
   packages.find(({ manifest }) => manifest.name === name);
 
-const SIBLINGS = ["relay", "dock"].map((name) =>
-  path.join(workspace, "vendor", `priemskiyyy-${name}.tgz`),
+const { devDependencies: serverTools } = findPackage(
+  "@priemskiyyy/perk-server",
+).manifest;
+
+const SIBLINGS = ["@priemskiyyy/relay", "@priemskiyyy/dock"].map(
+  (name) => `${name}@${serverTools[name]}`,
 );
 
 const bundles = packages.flatMap((entry) =>

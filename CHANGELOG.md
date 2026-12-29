@@ -24,6 +24,7 @@
 - An app that is installed already looks for `code` and does not find it. It lets nobody in, because your route does not run and the answer is still a 402 or a 503, but it cannot say why, and one that takes every unknown `code` for "not in your plan" shows a paywall during an outage. So first release an app that understands both, and update the server when most people have it.
 - **Breaking:** a count that is no finite number of at least 0 throws `INVALID_CONFIGURATION` with the name of the limit, in `check` and in every `need`. In 0.1.0, `null`, `""`, `false`, `[]` and a negative number were less than the limit and let everybody in, and so did `undefined` from `used` in `./hono`. If your count comes as text, as `count(*)` does from many clients of PostgreSQL, write `count(*)::int` or `Number(count)`.
 - `need("widgets")` without its count throws, too. It has never compiled, but where nobody compiles it let everybody in whose plan allows one.
+- Requires `@priemskiyyy/relay` and `@priemskiyyy/dock` 0.1.0, their first releases. The range began at 0.0.0 before, which is no version that has anything in it.
 
 ## @priemskiyyy/perk-cli 0.1.1 - Unreleased
 

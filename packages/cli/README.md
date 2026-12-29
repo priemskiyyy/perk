@@ -24,7 +24,7 @@ It needs Node 22.18, or 24.11, or Bun, because it reads your TypeScript without 
 
 > **Never run `npx perk` or `pnpm dlx perk`.** On npm, `perk` alone is a package of somebody else, and these two would download and run it. `pnpm exec perk` and `npx --no-install perk` run only what you installed.
 
-It works on `@priemskiyyy/perk-server`, which needs Relay and Dock, and [neither is on npm yet](../server#installation).
+It works on `@priemskiyyy/perk-server`, which needs Relay and Dock. [What to install](../server#installation) is in its README.
 
 ## The config
 

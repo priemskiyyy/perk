@@ -4,7 +4,7 @@ All packages share one version line. Each has its own GitHub release tag, and on
 
 The release tag uses the package name without its scope: `<name>-v<version>`, for example `perk-revenuecat-v0.1.0` for `@priemskiyyy/perk-revenuecat`. The publish workflow resolves the package from the tag, verifies its metadata and changelog entry, runs the test workflows, and publishes the verified tarball from `.artifacts/release/<package>/` with provenance after checking its checksum. It publishes the tarball that was tested, not a rebuild. Prereleases use the `next` dist-tag, and stable releases use `latest`.
 
-Publish `@priemskiyyy/perk` first, then `@priemskiyyy/perk-react` and the adapters. Dependents declare the matching minor as a peer dependency, so a dependent published before the core cannot be installed. `@priemskiyyy/perk-server` and `@priemskiyyy/perk-cli` also wait until Relay and Dock are on npm.
+Publish `@priemskiyyy/perk` first, then `@priemskiyyy/perk-react` and the adapters. Dependents declare the matching minor as a peer dependency, so a dependent published before the core cannot be installed. `@priemskiyyy/perk-server` goes before `@priemskiyyy/perk-cli`.
 
 ## Prepare a release
 
