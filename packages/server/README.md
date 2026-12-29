@@ -287,9 +287,11 @@ const { need, routes } = hono({
     )
 ```
 
-It refuses with `NOT_INCLUDED` or `LIMIT_REACHED` (402) and the plans that would help, or with `ACCESS_UNKNOWN` (503). `need("albums")` without `used` does not compile, because it would let everybody in.
+It refuses in the words of `check`: `{ "status": "limit", "feature": "albums", "limit": 3, "used": 3, "plans": ["pro", "studio"] }`. The `status` is `plan` or `limit` (402) with the plans that would help, or `unknown` (503) when a shop never answered, which is no reason for a paywall. `need("albums")` without `used` does not compile, because it would let everybody in.
 
-The client of Hono, `hc`, knows each no as well. Behind `response.status === 402`, `await response.json()` has the type of this refusal: its `code`, its `feature`, and the names of your plans.
+The client of Hono, `hc`, knows each no as well. Behind `response.status === 402`, `await response.json()` has the type of this refusal: its `status`, its `feature`, and the names of your plans.
+
+An app on a phone is older than your server for a while. Let it take every 402 for a no, and every 503 for "try again", also when it does not know the `status`.
 
 The webhooks check their own signatures. Do not put your sign-in before `/webhooks`, or no shop gets through.
 

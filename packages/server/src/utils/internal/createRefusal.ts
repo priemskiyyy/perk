@@ -6,14 +6,14 @@ export const createRefusal = (
   answer: RefusedAnswer,
 ): Refusal => {
   if (answer.access === "unknown") {
-    return { code: "ACCESS_UNKNOWN", feature };
+    return { status: "unknown", feature };
   }
 
   if (answer.because === "plan") {
-    return { code: "NOT_INCLUDED", feature, plans: answer.plans };
+    return { status: "plan", feature, plans: answer.plans };
   }
 
-  const { limit, used, plans } = answer;
+  const { because, limit, used, plans } = answer;
 
-  return { code: "LIMIT_REACHED", feature, limit, used, plans };
+  return { status: because, feature, limit, used, plans };
 };

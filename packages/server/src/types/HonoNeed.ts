@@ -9,10 +9,10 @@ import type { WithoutCount } from "src/types/internal/WithoutCount";
 import type { Refusal } from "src/types/Refusal";
 
 type RefusalOf<
-  TCode extends Refusal["code"],
+  TReason extends Refusal["status"],
   TFeature extends string,
   TPlan extends string,
-> = Extract<Refusal<TFeature, TPlan>, { readonly code: TCode }>;
+> = Extract<Refusal<TFeature, TPlan>, { readonly status: TReason }>;
 
 type RefusalResponse<
   TRefusal extends Refusal,
@@ -24,10 +24,7 @@ type Door<TEnv extends Env, TRefusal extends Refusal> = (
   next: Next,
 ) => Promise<
   | RefusalResponse<TRefusal, 402>
-  | RefusalResponse<
-      RefusalOf<"ACCESS_UNKNOWN", TRefusal["feature"], string>,
-      503
-    >
+  | RefusalResponse<RefusalOf<"unknown", TRefusal["feature"], string>, 503>
   | void
 >;
 
@@ -49,12 +46,12 @@ export type HonoNeed<
 > = {
   <TFeature extends EntitlementKey<TSchema>>(
     feature: TFeature,
-  ): Door<TEnv, RefusalOf<"NOT_INCLUDED", TFeature, TPlan>>;
+  ): Door<TEnv, RefusalOf<"plan", TFeature, TPlan>>;
   <TFeature extends keyof TSchema & string>(
     feature: WithoutCount<TSchema, TFeature>,
-  ): Door<TEnv, RefusalOf<"NOT_INCLUDED", TFeature, TPlan>>;
+  ): Door<TEnv, RefusalOf<"plan", TFeature, TPlan>>;
   <TFeature extends LimitKey<TSchema>>(
     feature: TFeature,
     counted: { used: (context: Context<TEnv>) => number | Promise<number> },
-  ): Door<TEnv, RefusalOf<"NOT_INCLUDED" | "LIMIT_REACHED", TFeature, TPlan>>;
+  ): Door<TEnv, RefusalOf<"plan" | "limit", TFeature, TPlan>>;
 };

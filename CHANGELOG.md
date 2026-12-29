@@ -18,6 +18,11 @@
 - A refresh asked after a provider reported a change waits for the read that follows the change, never for an older refresh.
 - `createEntitlementAdapter` adds the contract's bookkeeping to a provider mapping. `createMockAdapter` is under `./mock`, with `createTestPerk`, which puts it behind the application's own Perk, and the `testEntitlementAdapter` conformance suite under `./testing`, which skips the change-event checks for providers that report no changes.
 
+## @priemskiyyy/perk-server 0.2.0 - Unreleased
+
+- **Breaking:** the body of a refusal from `need`, in `./hono` and in `./web`, has a `status` in the words of `check`, where it had a `code` of its own. `NOT_INCLUDED` is `plan`, `LIMIT_REACHED` is `limit` and `ACCESS_UNKNOWN` is `unknown`. The other fields and the 402 and 503 stay. To change over, write `refusal.status === "limit"` for `refusal.code === "LIMIT_REACHED"`.
+- An app that is installed already looks for `code` and does not find it. It lets nobody in, because your route does not run and the answer is still a 402 or a 503, but it cannot say why, and one that takes every unknown `code` for "not in your plan" shows a paywall during an outage. So first release an app that understands both, and update the server when most people have it.
+
 ## @priemskiyyy/perk-server 0.1.0 - 2026-12-28
 
 - First release. `PerkServer` answers who may use what, wherever they paid: plans over one schema, and one adapter for each shop. `free` names everything, a plan says what it adds, and `includes` takes another one with it.

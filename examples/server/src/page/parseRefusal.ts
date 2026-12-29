@@ -3,16 +3,16 @@ import { z } from "zod";
 
 const plans = z.array(z.string());
 
-const refusal: z.ZodType<Refusal> = z.discriminatedUnion("code", [
-  z.object({ code: z.literal("NOT_INCLUDED"), feature: z.string(), plans }),
+const refusal: z.ZodType<Refusal> = z.discriminatedUnion("status", [
+  z.object({ status: z.literal("plan"), feature: z.string(), plans }),
   z.object({
-    code: z.literal("LIMIT_REACHED"),
+    status: z.literal("limit"),
     feature: z.string(),
     limit: z.number(),
     used: z.number(),
     plans,
   }),
-  z.object({ code: z.literal("ACCESS_UNKNOWN"), feature: z.string() }),
+  z.object({ status: z.literal("unknown"), feature: z.string() }),
 ]);
 
 export const parseRefusal = (body: unknown) => refusal.parse(body);
