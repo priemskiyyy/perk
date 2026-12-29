@@ -54,6 +54,8 @@ test("everybody changes at two shops at once, each webhook comes twice, and noth
     }),
   };
 
+  const jobs = createJobs({ sql });
+
   const perk = new PerkServer({
     schema: { quotes: entitlement(), export: entitlement() },
     plans: {
@@ -61,12 +63,12 @@ test("everybody changes at two shops at once, each webhook comes twice, and noth
       premium: { quotes: true },
       studio: { includes: ["premium"], export: true },
     },
-    store: postgres({ sql }),
+    store: postgres({ store: jobs }),
     adapters,
   });
 
   const relay = new Relay({
-    store: createJobs({ sql }),
+    store: jobs,
     jobs: { perk: perk.jobs },
   });
 

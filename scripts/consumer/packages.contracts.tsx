@@ -65,11 +65,7 @@ import {
   createTestPerk,
 } from "@priemskiyyy/perk-server/mock";
 import { createPlayground } from "@priemskiyyy/perk-server/play";
-import { kysely } from "@priemskiyyy/perk-server/kysely";
-import { pg } from "@priemskiyyy/perk-server/pg";
-import { pglite } from "@priemskiyyy/perk-server/pglite";
 import { postgres, tables } from "@priemskiyyy/perk-server/postgres";
-import { prisma } from "@priemskiyyy/perk-server/prisma";
 import { web } from "@priemskiyyy/perk-server/web";
 import { Relay } from "@priemskiyyy/relay";
 import { memory as jobs } from "@priemskiyyy/relay/testing";
@@ -298,7 +294,7 @@ export const shops = {
   stripe: stripeShop,
 };
 
-export const stores = { kysely, pg, pglite, postgres, prisma, tables };
+export const stores = { postgres, tables };
 
 export const overServer = new Perk({
   adapter: http({

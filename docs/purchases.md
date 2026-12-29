@@ -18,8 +18,8 @@ import { PerkServer, polar, revenuecat } from "@priemskiyyy/perk-server";
 import { postgres } from "@priemskiyyy/perk-server/postgres";
 
 import { env } from "src/env";
+import { jobs } from "src/jobs";
 import { schema } from "src/schema";
-import { sql } from "src/sql";
 
 export const perk = new PerkServer({
   schema,
@@ -28,7 +28,7 @@ export const perk = new PerkServer({
     pro: { filters: true, albums: 50 },
     studio: { includes: ["pro"], hdExport: true, albums: "unlimited" },
   },
-  store: postgres({ sql }),
+  store: postgres({ store: jobs }),
   owners: ["user", "team"],
   adapters: {
     phone: revenuecat({
@@ -48,7 +48,7 @@ export const perk = new PerkServer({
 });
 ```
 
-The `schema` is the one that the app gives to its `Perk`. `free` has to name everything, a plan says what it adds, and every adapter names every plan, with `null` for "not sold there". Leave one out and it does not compile. There are adapters for RevenueCat, Adapty, Stripe, Polar, Paddle, Lemon Squeezy, Dodo Payments, Creem and Chargebee, and [one of your own](writing-a-shop.md) takes about a hundred lines. The store takes postgres.js, Bun, `pg`, PGlite, Drizzle, Kysely or Prisma.
+The `schema` is the one that the app gives to its `Perk`. `free` has to name everything, a plan says what it adds, and every adapter names every plan, with `null` for "not sold there". Leave one out and it does not compile. There are adapters for RevenueCat, Adapty, Stripe, Polar, Paddle, Lemon Squeezy, Dodo Payments, Creem and Chargebee, and [one of your own](writing-a-shop.md) takes about a hundred lines. `jobs` is the store of Relay, over postgres.js, Bun, `pg`, PGlite, Drizzle, Kysely or Prisma, and Perk keeps its table in the same database.
 
 ## Ask before you open
 

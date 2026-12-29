@@ -265,7 +265,7 @@ importers:
         version: 1.9.0(@opentelemetry/api@1.10.0)(ioredis@5.11.1)
       '@priemskiyyy/dock':
         specifier: 0.1.0
-        version: 0.1.0(@priemskiyyy/relay@0.1.0)
+        version: 0.1.0(@priemskiyyy/relay@0.1.1)
       '@priemskiyyy/perk':
         specifier: workspace:*
         version: link:../../packages/core
@@ -282,11 +282,11 @@ importers:
         specifier: workspace:*
         version: link:../../packages/server
       '@priemskiyyy/relay':
-        specifier: 0.1.0
-        version: 0.1.0
+        specifier: 0.1.1
+        version: 0.1.1
       '@priemskiyyy/relay-postgres':
-        specifier: 0.1.0
-        version: 0.1.0(@priemskiyyy/relay@0.1.0)(@prisma/client@7.10.1(typescript@5.8.3))(drizzle-orm@0.45.4(@electric-sql/pglite@0.6.4)(@opentelemetry/api@1.10.0)(@prisma/client@7.10.1(typescript@5.8.3))(@types/pg@8.23.1)(kysely@0.29.10)(pg@8.23.1)(postgres@4.3.0))(kysely@0.29.10)
+        specifier: 0.1.1
+        version: 0.1.1(@priemskiyyy/relay@0.1.1)(@prisma/client@7.10.1(typescript@5.8.3))(drizzle-orm@0.45.4(@electric-sql/pglite@0.6.4)(@opentelemetry/api@1.10.0)(@prisma/client@7.10.1(typescript@5.8.3))(@types/pg@8.23.1)(kysely@0.29.10)(pg@8.23.1)(postgres@4.3.0))(kysely@0.29.10)
       clsx:
         specifier: 2.1.1
         version: 2.1.1
@@ -647,7 +647,7 @@ importers:
     devDependencies:
       '@priemskiyyy/dock':
         specifier: 0.1.0
-        version: 0.1.0(@priemskiyyy/relay@0.1.0)
+        version: 0.1.0(@priemskiyyy/relay@0.1.1)
       '@priemskiyyy/noon':
         specifier: 0.1.0
         version: 0.1.0
@@ -658,8 +658,8 @@ importers:
         specifier: workspace:*
         version: link:../server
       '@priemskiyyy/relay':
-        specifier: 0.1.0
-        version: 0.1.0
+        specifier: 0.1.1
+        version: 0.1.1
 
   packages/core:
     dependencies:
@@ -713,7 +713,7 @@ importers:
         version: 1.9.0(@opentelemetry/api@1.10.0)(ioredis@5.11.1)
       '@priemskiyyy/dock':
         specifier: 0.1.0
-        version: 0.1.0(@priemskiyyy/relay@0.1.0)
+        version: 0.1.0(@priemskiyyy/relay@0.1.1)
       '@priemskiyyy/noon':
         specifier: 0.1.0
         version: 0.1.0
@@ -724,11 +724,11 @@ importers:
         specifier: workspace:*
         version: link:../adapters/http
       '@priemskiyyy/relay':
-        specifier: 0.1.0
-        version: 0.1.0
+        specifier: 0.1.1
+        version: 0.1.1
       '@priemskiyyy/relay-postgres':
-        specifier: 0.1.0
-        version: 0.1.0(@priemskiyyy/relay@0.1.0)(@prisma/client@7.10.1(typescript@5.8.3))(drizzle-orm@0.45.4(@electric-sql/pglite@0.6.4)(@opentelemetry/api@1.10.0)(@prisma/client@7.10.1(typescript@5.8.3))(@types/pg@8.23.1)(kysely@0.29.10)(pg@8.23.1)(postgres@4.3.0))(kysely@0.29.10)
+        specifier: 0.1.1
+        version: 0.1.1(@priemskiyyy/relay@0.1.1)(@prisma/client@7.10.1(typescript@5.8.3))(drizzle-orm@0.45.4(@electric-sql/pglite@0.6.4)(@opentelemetry/api@1.10.0)(@prisma/client@7.10.1(typescript@5.8.3))(@types/pg@8.23.1)(kysely@0.29.10)(pg@8.23.1)(postgres@4.3.0))(kysely@0.29.10)
       '@prisma/adapter-pg':
         specifier: 7.10.1
         version: 7.10.1
@@ -2084,11 +2084,11 @@ packages:
   '@priemskiyyy/noon@0.1.0':
     resolution: {integrity: sha512-rHITUgEl0jeWtN/AUNautT6VNV+BhIgRqTFNeL4x4sz7AA5exofj2BBAXVubmDwTdiVPrN/LSAA2UMtT0ypV2Q==}
 
-  '@priemskiyyy/relay-postgres@0.1.0':
-    resolution: {integrity: sha512-v3CNja8MW3ESLy3Ko8kh3FspKjGjKdrzvXfyROWxHAELWjXWdzi8TGC9F8Djzyyi7M2K8JOlACVKp55AeiYTkQ==}
+  '@priemskiyyy/relay-postgres@0.1.1':
+    resolution: {integrity: sha512-KPMcD94tPdye6zfarT/UHYNVHpolfbCCbozZGJkqKkJJ9xjW6PyX0jGRQnYFhvKEIRRsvfP64nI5/kM5Ly72dQ==}
     engines: {node: ^22.18.0 || ^24.11.0 || >=26.0.0}
     peerDependencies:
-      '@priemskiyyy/relay': ^0.1.0
+      '@priemskiyyy/relay': ^0.1.1
       '@prisma/client': '>=6.19.3 <8'
       drizzle-orm: '>=0.44.0 <1'
       kysely: '>=0.28.11 <1'
@@ -2100,8 +2100,8 @@ packages:
       kysely:
         optional: true
 
-  '@priemskiyyy/relay@0.1.0':
-    resolution: {integrity: sha512-0QxJymZl2/iGUeFge0cfmNAUa+W4IA5Mhcy1fPFeb4phGdxCRQ+1sbFXNrftCaAl0HF0X3LsIfCMOxCarN7U5Q==}
+  '@priemskiyyy/relay@0.1.1':
+    resolution: {integrity: sha512-plz83OuQ9AqI+TFiT/z6c3uUsbB5xyhWqOjvqF+CWn7LqkTLCFbYlBUA6imqwU4eZMTVUTxzMIOsLuEo1K2eLg==}
     engines: {node: ^22.18.0 || ^24.11.0 || >=26.0.0}
 
   '@prisma/adapter-pg@7.10.1':
@@ -8587,21 +8587,21 @@ snapshots:
       '@opentelemetry/api': 1.10.0
       ioredis: 5.11.1
 
-  '@priemskiyyy/dock@0.1.0(@priemskiyyy/relay@0.1.0)':
+  '@priemskiyyy/dock@0.1.0(@priemskiyyy/relay@0.1.1)':
     dependencies:
-      '@priemskiyyy/relay': 0.1.0
+      '@priemskiyyy/relay': 0.1.1
 
   '@priemskiyyy/noon@0.1.0': {}
 
-  '@priemskiyyy/relay-postgres@0.1.0(@priemskiyyy/relay@0.1.0)(@prisma/client@7.10.1(typescript@5.8.3))(drizzle-orm@0.45.4(@electric-sql/pglite@0.6.4)(@opentelemetry/api@1.10.0)(@prisma/client@7.10.1(typescript@5.8.3))(@types/pg@8.23.1)(kysely@0.29.10)(pg@8.23.1)(postgres@4.3.0))(kysely@0.29.10)':
+  '@priemskiyyy/relay-postgres@0.1.1(@priemskiyyy/relay@0.1.1)(@prisma/client@7.10.1(typescript@5.8.3))(drizzle-orm@0.45.4(@electric-sql/pglite@0.6.4)(@opentelemetry/api@1.10.0)(@prisma/client@7.10.1(typescript@5.8.3))(@types/pg@8.23.1)(kysely@0.29.10)(pg@8.23.1)(postgres@4.3.0))(kysely@0.29.10)':
     dependencies:
-      '@priemskiyyy/relay': 0.1.0
+      '@priemskiyyy/relay': 0.1.1
     optionalDependencies:
       '@prisma/client': 7.10.1(typescript@5.8.3)
       drizzle-orm: 0.45.4(@electric-sql/pglite@0.6.4)(@opentelemetry/api@1.10.0)(@prisma/client@7.10.1(typescript@5.8.3))(@types/pg@8.23.1)(kysely@0.29.10)(pg@8.23.1)(postgres@4.3.0)
       kysely: 0.29.10
 
-  '@priemskiyyy/relay@0.1.0': {}
+  '@priemskiyyy/relay@0.1.1': {}
 
   '@prisma/adapter-pg@7.10.1':
     dependencies:

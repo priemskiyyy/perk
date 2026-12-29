@@ -29,7 +29,7 @@ import { createHandle } from "src/utils/internal/createHandle";
  *     free: { allQuotes: false, widgets: 1 },
  *     premium: { allQuotes: true, widgets: 5 },
  *   },
- *   store: postgres({ sql }),
+ *   store: postgres({ store: jobs }),
  *   adapters: { web: polar({ sdk, webhook, plans: { premium } }) },
  * });
  *

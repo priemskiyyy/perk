@@ -22,11 +22,13 @@ test("a silent shop has one look waiting for a new customer, hour after hour, an
   const other = createMockAdapter({ plans: web.plans, like: web });
   const heard: string[] = [];
 
+  const jobs = createJobs({ sql });
+
   const relay = new Relay({
-    store: createJobs({ sql }),
+    store: jobs,
     jobs: {
       perk: perk.with({
-        store: postgres({ sql }),
+        store: postgres({ store: jobs }),
         adapters: { phone: shop.adapter, web: other.adapter },
         onTrouble: () => {},
       }).jobs,

@@ -108,7 +108,6 @@ const packages = ["packages", "packages/adapters"].flatMap((group) =>
     }),
 );
 
-const DRIZZLE = "drizzle";
 const NEWEST_VITEST = "5.1.2";
 
 const CLIENT_ENTRIES = [
@@ -135,8 +134,7 @@ const getProviderSdks = ({ group, manifest }, file) => {
       "dodopayments",
       "creem",
       "chargebee",
-      "drizzle-orm",
-      "kysely",
+      "@priemskiyyy/relay-postgres",
     ];
   }
 
@@ -152,9 +150,11 @@ const { devDependencies: serverTools } = findPackage(
   "@priemskiyyy/perk-server",
 ).manifest;
 
-const SIBLINGS = ["@priemskiyyy/relay", "@priemskiyyy/dock"].map(
-  (name) => `${name}@${serverTools[name]}`,
-);
+const SIBLINGS = [
+  "@priemskiyyy/relay",
+  "@priemskiyyy/relay-postgres",
+  "@priemskiyyy/dock",
+].map((name) => `${name}@${serverTools[name]}`);
 
 const bundles = packages.flatMap((entry) =>
   Object.values(entry.manifest.exports ?? {}).map((target) => {
@@ -249,7 +249,7 @@ try {
         .map((name) => [name, rootPackage.devDependencies[name]])
         .concat([["vitest", NEWEST_VITEST]])
         .concat(
-          ["drizzle-orm", "effect", "hono", "kysely"].map((name) => [
+          ["effect", "hono"].map((name) => [
             name,
             findPackage("@priemskiyyy/perk-server").manifest.devDependencies[
               name
@@ -345,14 +345,9 @@ try {
   cpSync(path.join(workspace, "scripts/consumer"), consumer, {
     recursive: true,
   });
-  json(`${DRIZZLE}/tsconfig.json`, {
-    compilerOptions: { ...compilerOptions, skipLibCheck: true },
-    include: ["*.ts"],
-  });
 
   process.stdout.write("Typechecking the public contracts...\n");
   run("npx", ["tsc", "--noEmit", "-p", "."]);
-  run("npx", ["tsc", "--noEmit", "-p", DRIZZLE]);
   process.stdout.write("Running the packed packages under Node...\n");
   process.stdout.write(run("node", ["smoke.mjs"]));
   process.stdout.write(`Running the test kits in Vitest ${NEWEST_VITEST}...\n`);
