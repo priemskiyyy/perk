@@ -21,5 +21,6 @@ export default defineConfig({
   platform: "neutral",
   dts: true,
   clean: true,
+  deps: { onlyBundle: ["@priemskiyyy/noon"] },
   sourcemap: true,
 });

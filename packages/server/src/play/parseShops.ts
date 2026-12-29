@@ -1,4 +1,4 @@
-import type { Duration } from "@priemskiyyy/relay";
+import { is } from "@priemskiyyy/noon";
 
 import type { MockPurchase } from "src/types/MockPurchase";
 import type { MockState } from "src/types/MockState";
@@ -29,9 +29,6 @@ const WAYS: Readonly<Record<NonNullable<MockPurchase["by"]>, true>> = {
 const reviveDate = (key: string, value: unknown) =>
   DATES.has(key) && typeof value === "string" ? new Date(value) : value;
 
-const isDuration = (value: unknown): value is Duration =>
-  typeof value === "string" && /^\d+(\.\d+)?(ms|[smhd])$/.test(value);
-
 const isMaybeFlag = (value: unknown) =>
   value === undefined || typeof value === "boolean";
 
@@ -47,7 +44,7 @@ const isPurchase = (value: unknown): value is MockPurchase => {
     (state === undefined || isKeyOf(STATES, state)) &&
     (start === undefined || isDate(start)) &&
     (end === undefined || isMaybeDate(end)) &&
-    (every === undefined || every === null || isDuration(every)) &&
+    (every === undefined || every === null || is.duration(every)) &&
     (by === undefined || isKeyOf(WAYS, by)) &&
     isMaybeFlag(isLeaving) &&
     isMaybeFlag(isTest)

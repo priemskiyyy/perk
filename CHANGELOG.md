@@ -25,10 +25,12 @@
 - **Breaking:** a count that is no finite number of at least 0 throws `INVALID_CONFIGURATION` with the name of the limit, in `check` and in every `need`. In 0.1.0, `null`, `""`, `false`, `[]` and a negative number were less than the limit and let everybody in, and so did `undefined` from `used` in `./hono`. If your count comes as text, as `count(*)` does from many clients of PostgreSQL, write `count(*)::int` or `Number(count)`.
 - `need("widgets")` without its count throws, too. It has never compiled, but where nobody compiles it let everybody in whose plan allows one.
 - Requires `@priemskiyyy/relay` and `@priemskiyyy/dock` 0.1.0, their first releases. The range began at 0.0.0 before, which is no version that has anything in it.
+- Durations such as `"30d"` are read by [Noon](https://github.com/priemskiyyy/noon), which is bundled, so there is nothing more to install. They become whole milliseconds, and one that is too long to count exactly is refused.
 
 ## @priemskiyyy/perk-cli 0.1.1 - Unreleased
 
 - Takes `@priemskiyyy/perk-server` 0.2, too.
+- `--every` and `--trial` of `perk play` take a part of a unit, too, such as `1.5h`.
 
 ## @priemskiyyy/perk-server 0.1.0 - 2026-12-28
 
