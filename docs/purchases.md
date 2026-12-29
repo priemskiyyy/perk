@@ -6,7 +6,7 @@ description: "Purchases on your server with perk-server: say once what each plan
 
 [A Perk per request](server.md) reads one authority, for one subject. When people buy at more than one place, such as RevenueCat on the phone and Polar on the web, somebody has to put these together, and that is your server. [`@priemskiyyy/perk-server`](https://github.com/priemskiyyy/perk/tree/main/packages/server) does it: your plans, the shops, and one answer.
 
-It is a preview. It runs on [Relay](https://github.com/priemskiyyy/relay) and its Dock. No real shop was ever asked: the adapters run against fakes, and with the real libraries against answers of our own.
+It is a preview. It runs on [Relay](https://github.com/priemskiyyy/relay) and [Dock](https://www.npmjs.com/package/@priemskiyyy/dock). No real shop was ever asked: the adapters run against fakes, and with the real libraries against answers of our own.
 
 ## Say what you sell
 

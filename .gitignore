@@ -18,6 +18,3 @@ docs/.vitepress/dist/
 
 # Expo
 .expo/
-
-# Relay and Dock are not on npm yet, see vendor/README.md
-!vendor/*.tgz
