@@ -11,7 +11,7 @@ hdExport  yes, by studio
 albums    unlimited, by studio
 ```
 
-Version 0.1.0 is a preview. APIs may change before 1.0.
+Version 0.1.1 is a preview. APIs may change before 1.0.
 
 ## Installation
 

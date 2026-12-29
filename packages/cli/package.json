@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/perk-cli",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The perk command: why somebody is in or out, what your shops really sell, a gift for a tester, and a purchase that happens only on your machine.",
   "type": "module",
   "license": "MIT",

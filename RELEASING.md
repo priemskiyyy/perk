@@ -1,6 +1,6 @@
 # Releasing the packages
 
-All packages share one version line. Each has its own GitHub release tag, and one publishing workflow serves them all. Pushes and verification runs publish nothing.
+Each package has its own version and its own GitHub release tag, and one publishing workflow serves them all. Pushes and verification runs publish nothing.
 
 The release tag uses the package name without its scope: `<name>-v<version>`, for example `perk-revenuecat-v0.1.0` for `@priemskiyyy/perk-revenuecat`. The publish workflow resolves the package from the tag, verifies its metadata and changelog entry, runs the test workflows, and publishes the verified tarball from `.artifacts/release/<package>/` with provenance after checking its checksum. It publishes the tarball that was tested, not a rebuild. Prereleases use the `next` dist-tag, and stable releases use `latest`.
 

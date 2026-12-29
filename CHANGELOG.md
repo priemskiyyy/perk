@@ -18,7 +18,7 @@
 - A refresh asked after a provider reported a change waits for the read that follows the change, never for an older refresh.
 - `createEntitlementAdapter` adds the contract's bookkeeping to a provider mapping. `createMockAdapter` is under `./mock`, with `createTestPerk`, which puts it behind the application's own Perk, and the `testEntitlementAdapter` conformance suite under `./testing`, which skips the change-event checks for providers that report no changes.
 
-## @priemskiyyy/perk-server 0.2.0 - Unreleased
+## @priemskiyyy/perk-server 0.2.0 - 2026-12-30
 
 - **Breaking:** the body of a refusal from `need`, in `./hono` and in `./web`, has a `status` in the words of `check`, where it had a `code` of its own. `NOT_INCLUDED` is `plan`, `LIMIT_REACHED` is `limit` and `ACCESS_UNKNOWN` is `unknown`. The other fields and the 402 and 503 stay. To change over, write `refusal.status === "limit"` for `refusal.code === "LIMIT_REACHED"`.
 - An app that is installed already looks for `code` and does not find it. It lets nobody in, because your route does not run and the answer is still a 402 or a 503, but it cannot say why, and one that takes every unknown `code` for "not in your plan" shows a paywall during an outage. So first release an app that understands both, and update the server when most people have it.
@@ -27,7 +27,7 @@
 - Requires `@priemskiyyy/relay` and `@priemskiyyy/dock` 0.1.0, their first releases. The range began at 0.0.0 before, which is no version that has anything in it.
 - Durations such as `"30d"` are read by [Noon](https://github.com/priemskiyyy/noon), which is bundled, so there is nothing more to install. They become whole milliseconds, and one that is too long to count exactly is refused.
 
-## @priemskiyyy/perk-cli 0.1.1 - Unreleased
+## @priemskiyyy/perk-cli 0.1.1 - 2026-12-30
 
 - Takes `@priemskiyyy/perk-server` 0.2, too.
 - `--every` and `--trial` of `perk play` take a part of a unit, too, such as `1.5h`.

@@ -88,7 +88,7 @@ return {
 
 - **`read` throws when it does not know.** An empty list means "nothing here", and takes away what somebody had. A shop that is down, an answer that you cannot read and a page that is missing all have to throw. Then what was known stays, and Perk asks again. An answer of another shape, or with a date that is none, counts as an outage, too.
 - **`read` tells everything.** A plan that you leave out is gone. So read every page.
-- **`sender` checks the webhooks**, and only says whom one is about. It is a sender of [Dock](https://www.npmjs.com/package/@priemskiyyy/dock): `standard` for everybody who follows [Standard Webhooks](https://www.standardwebhooks.com), or your own. What a webhook says about a plan is never used.
+- **`sender` checks the webhooks**, and only says whom one is about. It is a sender of [Dock](https://github.com/priemskiyyy/dock): `standard` for everybody who follows [Standard Webhooks](https://www.standardwebhooks.com), or your own. What a webhook says about a plan is never used.
 - **`tell` is such a webhook**, for tests and the playground.
 
 Three more are there when you need them. `toOwner` goes from the shop's id in a webhook to your owner, and gives an id of yours back as it is. When a customer's id there could be an owner of yours, let `sender` put the shop's name in front of it, as in `contracts/42`, so that nobody is ever taken for somebody else. `manage` gives the page where somebody cancels. `check` lists what is wrong between your plans and what the shop sells, for `perk check`.
