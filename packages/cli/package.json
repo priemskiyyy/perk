@@ -38,7 +38,7 @@
     "get-tsconfig": "4.14.8"
   },
   "peerDependencies": {
-    "@priemskiyyy/perk-server": ">=0.1.0 <0.3"
+    "@priemskiyyy/perk-server": ">=0.1.0 <0.4"
   },
   "devDependencies": {
     "@priemskiyyy/noon": "0.1.1",

@@ -13,7 +13,11 @@
 
   `tables` comes from `./postgres` only, and the table itself has not changed. A `driver` of yours goes to `postgres({ driver })` of `@priemskiyyy/relay-postgres`.
 
-- Requires `@priemskiyyy/relay-postgres` 0.1.1 for `./postgres`, which requires `@priemskiyyy/relay` 0.1.1. Update the three together. With `pg`, and with Drizzle over it, relay-postgres 0.1.1 also refuses a question of your own that comes after the end of its transaction. [Its changelog](https://github.com/priemskiyyy/relay/blob/main/CHANGELOG.md) has the rest.
+- Requires `@priemskiyyy/relay-postgres` 0.1.1 for `./postgres`, which requires `@priemskiyyy/relay` 0.1.1. Update the three together, and `@priemskiyyy/perk-cli` to 0.1.2 if you have it. With `pg`, and with Drizzle over it, relay-postgres 0.1.1 also refuses a question of your own that comes after the end of its transaction. [Its changelog](https://github.com/priemskiyyy/relay/blob/main/CHANGELOG.md) has the rest.
+
+## @priemskiyyy/perk-cli 0.1.2 - Unreleased
+
+- Takes `@priemskiyyy/perk-server` 0.3, too.
 
 ## @priemskiyyy/perk 0.1.0 - 2026-12-28
 
