@@ -68,4 +68,4 @@ purchases-js keeps no cache of CustomerInfo, so `perk.refresh()` reads like any 
 
 ## Tests
 
-The adapter runs the Perk conformance suite and its own tests against an in-process fake of `Purchases`, and its structural types are typechecked against `@revenuecat/purchases-js` 1.63.1. It reports no changes, so the suite's two change-event checks are skipped. It has not run in a browser or against RevenueCat's backend from this repository.
+The adapter runs the Perk conformance suite and its own tests against an in-process fake of `Purchases`, and its structural types are typechecked against `@revenuecat/purchases-js` 1.63.1. It reports no changes, so the suite's two change-event checks are skipped. By hand, not in CI, it ran with purchases-js 1.85.0 in Chromium against RevenueCat's Test Store on 2026-12-31: `denied` before a test purchase, `granted` after it and `perk.refresh()`, `denied` for another user, and `READ_FAILED` with a wrong key.
