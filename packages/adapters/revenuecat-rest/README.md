@@ -67,4 +67,4 @@ A project RevenueCat does not have, or cannot show this key, fails the read inst
 
 ## Tests
 
-The adapter runs the Perk conformance suite and its own tests against an in-process fake of the API, built from RevenueCat's API v2 reference. It has not run against RevenueCat's backend from this repository.
+The adapter runs the Perk conformance suite and its own tests against an in-process fake of the API, built from RevenueCat's API v2 reference. By hand, not in CI, it ran against RevenueCat's API v2 on 2026-12-31, with a key that has only the two permissions above: `granted` after a Test Store purchase, `denied` for a customer without one and for an unknown customer, and `READ_FAILED` with a wrong key or project.
