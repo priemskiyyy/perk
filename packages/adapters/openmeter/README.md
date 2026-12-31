@@ -57,4 +57,4 @@ Every read is one request, and Perk's abort signal ends it. The adapter reports 
 
 ## Tests
 
-The adapter runs the Perk conformance suite and its own tests against an in-process fake of the client, and its structural types are typechecked against `@openmeter/sdk` 1.0.0-beta.240. OpenMeter's own library, answered by the tests instead of the network, reads the same through it. It has not run against OpenMeter from this repository. The SDK is a beta, so its shape may still change.
+The adapter runs the Perk conformance suite and its own tests against an in-process fake of the client, and its structural types are typechecked against `@openmeter/sdk` 1.0.0-beta.240. OpenMeter's own library, answered by the tests instead of the network, reads the same through it. By hand, it ran against a real OpenMeter 1.0.0-beta.240 in Docker, with a boolean, a static, a metered and a soft entitlement, before and after they were used up, and read what the table above says. No test here repeats that. The SDK is a beta, so its shape may still change.

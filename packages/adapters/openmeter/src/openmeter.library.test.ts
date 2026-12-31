@@ -56,6 +56,31 @@ test("OpenMeter's own library asks one question for the adapter", async () => {
   perk.dispose();
 });
 
+// As the server 1.0.0-beta.240 answered: it leaves `hasAccess` out where it is false, although its own types have it always.
+test("a feature that is used up has no `hasAccess` in the answer, and is denied", async () => {
+  serve(() =>
+    Response.json({
+      entitlements: {
+        premium: { hasAccess: true },
+        calls: {
+          balance: 0,
+          overage: 1,
+          totalAvailableGrantAmount: 100,
+          usage: 101,
+        },
+      },
+    }),
+  );
+
+  const perk = createPerk();
+
+  await perk.start();
+
+  expect(perk.entitlement("premium").get()).toBe("granted");
+  expect(perk.limit("calls").get()).toBe(0);
+  perk.dispose();
+});
+
 test.each([401, 404, 500, 503])(
   "status %i is no answer, and nobody loses anything",
   async (status) => {
