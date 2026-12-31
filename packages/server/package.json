@@ -99,7 +99,7 @@
     "@paddle/paddle-node-sdk": "3.13.0",
     "@polar-sh/sdk": "1.9.0",
     "@priemskiyyy/dock": "0.1.0",
-    "@priemskiyyy/noon": "0.1.0",
+    "@priemskiyyy/noon": "0.1.1",
     "@priemskiyyy/perk": "workspace:*",
     "@priemskiyyy/perk-http": "workspace:*",
     "@priemskiyyy/relay": "0.1.1",
