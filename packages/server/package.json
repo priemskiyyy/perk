@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/perk-server",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Who may use what, wherever they paid: RevenueCat, Adapty, Stripe, Polar, Paddle, Lemon Squeezy, Dodo Payments, Creem and Chargebee behind one typed answer on your server.",
   "type": "module",
   "license": "MIT",

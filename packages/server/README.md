@@ -8,7 +8,7 @@ Who may use what, wherever they paid. People buy at RevenueCat or Adapty on the 
 - **You hear each change once**, so nobody gets two welcome letters.
 - **You can try it all without an account anywhere.** A [playground](#a-playground) and a [test server](#testing) speak like the real shops.
 
-Version 0.2.0 is a preview. APIs may change before 1.0. See [what was not checked](#what-was-not-checked) before you rely on it.
+Version 0.3.0 is a preview. APIs may change before 1.0. See [what was not checked](#what-was-not-checked) before you rely on it.
 
 ## Installation
 
