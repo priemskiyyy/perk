@@ -1,6 +1,6 @@
 # Changelog
 
-## @priemskiyyy/perk-server 0.3.0 - Unreleased
+## @priemskiyyy/perk-server 0.3.0 - 2026-12-31
 
 - **Breaking:** the table `access` is asked through the store of Relay. `postgres({ store })` from `./postgres` takes what any function of `@priemskiyyy/relay-postgres` returns, and Relay gets the same one. `./pg`, `./pglite`, `./drizzle`, `./kysely`, `./prisma`, `postgres({ sql })`, `postgres({ driver })` and the types of the clients are gone. To change over, make the store once and give it to both:
 
@@ -15,7 +15,7 @@
 
 - Requires `@priemskiyyy/relay-postgres` 0.1.1 for `./postgres`, which requires `@priemskiyyy/relay` 0.1.1. Update the three together, and `@priemskiyyy/perk-cli` to 0.1.2 if you have it. With `pg`, and with Drizzle over it, relay-postgres 0.1.1 also refuses a question of your own that comes after the end of its transaction. [Its changelog](https://github.com/priemskiyyy/relay/blob/main/CHANGELOG.md) has the rest.
 
-## @priemskiyyy/perk-cli 0.1.2 - Unreleased
+## @priemskiyyy/perk-cli 0.1.2 - 2026-12-31
 
 - Takes `@priemskiyyy/perk-server` 0.3, too.
 

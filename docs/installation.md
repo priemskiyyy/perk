@@ -51,4 +51,4 @@ There are more, for the web, Capacitor, Expo and the server: [Choose a provider]
 
 ## Versions
 
-Every package is `0.1`, besides `@priemskiyyy/perk-server`, which is `0.2`. `@priemskiyyy/perk-cli` works with both. The adapters and the binding accept `@priemskiyyy/perk` `>=0.1.0 <0.2` as a peer. The API may still change between minor versions.
+Every package is `0.1`, besides `@priemskiyyy/perk-server`, which is `0.3`. `@priemskiyyy/perk-cli` works with 0.1, 0.2 and 0.3 of it. The adapters and the binding accept `@priemskiyyy/perk` `>=0.1.0 <0.2` as a peer. The API may still change between minor versions.
