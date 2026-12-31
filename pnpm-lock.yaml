@@ -649,8 +649,8 @@ importers:
         specifier: 0.1.0
         version: 0.1.0(@priemskiyyy/relay@0.1.1)
       '@priemskiyyy/noon':
-        specifier: 0.1.0
-        version: 0.1.0
+        specifier: 0.1.1
+        version: 0.1.1
       '@priemskiyyy/perk':
         specifier: workspace:*
         version: link:../core
@@ -715,8 +715,8 @@ importers:
         specifier: 0.1.0
         version: 0.1.0(@priemskiyyy/relay@0.1.1)
       '@priemskiyyy/noon':
-        specifier: 0.1.0
-        version: 0.1.0
+        specifier: 0.1.1
+        version: 0.1.1
       '@priemskiyyy/perk':
         specifier: workspace:*
         version: link:../core
@@ -2081,8 +2081,8 @@ packages:
     peerDependencies:
       '@priemskiyyy/relay': ^0.1.0
 
-  '@priemskiyyy/noon@0.1.0':
-    resolution: {integrity: sha512-rHITUgEl0jeWtN/AUNautT6VNV+BhIgRqTFNeL4x4sz7AA5exofj2BBAXVubmDwTdiVPrN/LSAA2UMtT0ypV2Q==}
+  '@priemskiyyy/noon@0.1.1':
+    resolution: {integrity: sha512-MCFaLB9t1GG/hC9xqoMhZSMyiQkGmYKXnfRGpyvoSiNbDOLHqJ6KPdG37vXRAKgOC/RQ4q8zJ5b3uZTPvkBWug==}
 
   '@priemskiyyy/relay-postgres@0.1.1':
     resolution: {integrity: sha512-KPMcD94tPdye6zfarT/UHYNVHpolfbCCbozZGJkqKkJJ9xjW6PyX0jGRQnYFhvKEIRRsvfP64nI5/kM5Ly72dQ==}
@@ -8591,7 +8591,7 @@ snapshots:
     dependencies:
       '@priemskiyyy/relay': 0.1.1
 
-  '@priemskiyyy/noon@0.1.0': {}
+  '@priemskiyyy/noon@0.1.1': {}
 
   '@priemskiyyy/relay-postgres@0.1.1(@priemskiyyy/relay@0.1.1)(@prisma/client@7.10.1(typescript@5.8.3))(drizzle-orm@0.45.4(@electric-sql/pglite@0.6.4)(@opentelemetry/api@1.10.0)(@prisma/client@7.10.1(typescript@5.8.3))(@types/pg@8.23.1)(kysely@0.29.10)(pg@8.23.1)(postgres@4.3.0))(kysely@0.29.10)':
     dependencies:

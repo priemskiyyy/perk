@@ -41,7 +41,7 @@
     "@priemskiyyy/perk-server": ">=0.1.0 <0.3"
   },
   "devDependencies": {
-    "@priemskiyyy/noon": "0.1.0",
+    "@priemskiyyy/noon": "0.1.1",
     "@priemskiyyy/perk": "workspace:*",
     "@priemskiyyy/perk-server": "workspace:*",
     "@priemskiyyy/relay": "0.1.1",
