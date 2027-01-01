@@ -1,5 +1,20 @@
 # Changelog
 
+## @priemskiyyy/perk 0.1.1 - 2027-01-01
+
+- Fixed: a customer whose subscription renewed could lose access while the app stayed open. Perk read again in the very second of the expiry, and RevenueCat answered "not active", because it books the renewal a moment later. Nothing asked again after that, until the next refresh or start. Now Perk reads 5 seconds after the time an adapter gives as `recheckAt`, and while the answer brings no newer time it reads again after 10, 20, 40 seconds and so on, for an hour at most. This holds for every adapter that reports an expiry, and none of them changes.
+- An answer from an SDK's own cache, still granted and with the time that has passed, is asked again in the same way. Before, it stood until the next event.
+- `perk.diagnostics.get().recheckAt` is the time of that read, so it is 5 seconds later than before. A test that moves its clock exactly to an expiry has to move it 5 seconds further.
+
+## @priemskiyyy/perk-revenuecat 0.1.1 - 2027-01-01
+
+- The README no longer says to call `perk.refresh()` at every return to the foreground. A refresh deletes what the SDK keeps on the device, so a customer who returned without internet had no plan at the next start without internet. The SDK asks by itself when the app returns and its answer is old, and Perk hears of it. If your app refreshes when it becomes active, remove that. The code has not changed.
+- Update `@priemskiyyy/perk` to 0.1.1 with it: that one keeps the access through a renewal while the app is open.
+
+## @priemskiyyy/perk-revenuecat-capacitor 0.1.1 - 2027-01-01
+
+- The README no longer says to call `perk.refresh()` at every return to the foreground, for the same reason as in perk-revenuecat 0.1.1. The code has not changed.
+
 ## @priemskiyyy/perk-server 0.3.0 - 2026-12-31
 
 - **Breaking:** the table `access` is asked through the store of Relay. `postgres({ store })` from `./postgres` takes what any function of `@priemskiyyy/relay-postgres` returns, and Relay gets the same one. `./pg`, `./pglite`, `./drizzle`, `./kysely`, `./prisma`, `postgres({ sql })`, `postgres({ driver })` and the types of the clients are gone. To change over, make the store once and give it to both:

@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/perk-revenuecat-capacitor",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "RevenueCat Capacitor entitlements for perk: CustomerInfo access, managed identity and honest evidence, over the Purchases plugin you configure.",
   "type": "module",
   "license": "MIT",
