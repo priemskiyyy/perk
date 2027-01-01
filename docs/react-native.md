@@ -166,4 +166,4 @@ In a tunnel a request often hangs instead of failing, so after 8 seconds the las
 
 ## What was verified
 
-The adapters run the Perk conformance suite and their own tests against in-process fakes of the SDKs, and their structural types are typechecked against the real SDK packages. The RevenueCat adapter also ran by hand on an Android phone and in an iOS simulator against RevenueCat's Test Store; [its page](adapters/revenuecat.md#tests) says what was seen. The Adapty adapter has not run on a device or against Adapty's backend from this repository.
+The adapters run the Perk conformance suite and their own tests against in-process fakes of the SDKs, and their structural types are typechecked against the real SDK packages. The RevenueCat adapter also ran by hand on an Android phone and in an iOS simulator against RevenueCat's Test Store; [its page](adapters/revenuecat.md#what-was-verified) says what was seen. The Adapty adapter has not run on a device or against Adapty's backend from this repository.
