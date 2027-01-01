@@ -57,7 +57,7 @@ Access comes only from RevenueCat's own active flag. An expiry is a reason to re
 
 `addCustomerInfoUpdateListener` only asks Perk to read again. The plugin answers with the listener's callback id asynchronously, so a dispose before the id arrives removes the listener once it does. If the plugin rejects the registration, Perk still reads but hears of no changes; a rejected removal is dropped, and the listener stays silent after dispose either way.
 
-`perk.refresh()` calls `invalidateCustomerInfoCache()` before reading. RevenueCat's documentation warns that invalidating the cache can leave the app in an invalid state: call `refresh()` after purchases, restores and returns to the foreground, not on a timer.
+`perk.refresh()` calls `invalidateCustomerInfoCache()` before reading, and that deletes what the SDK keeps on the device. Without internet the read then fails, Perk keeps the access it knows, but the next start without internet has nothing to read: a customer who pays starts with `READ_FAILED` instead of their plan. So call `refresh()` after a purchase or a restore, or when your server changed something, and not at every return to the foreground or on a timer. The SDK asks by itself when the app returns and its answer is older than about 5 minutes, and Perk hears of it.
 
 On the web platform the plugin rejects every call unless its mocking is enabled. In a browser, use `@priemskiyyy/perk-revenuecat-web` over purchases-js instead.
 

@@ -95,11 +95,15 @@ await Purchases.purchasePackage(selectedPackage);
 await perk.refresh();
 ```
 
-RevenueCat's customer info listener and Adapty's `onLatestProfileLoad` already make Perk read again after SDK activity, but only as a request to read: `refresh()` asks for the strongest read the adapter can do. For RevenueCat that invalidates the SDK's cache first, which RevenueCat's documentation warns against doing often: refresh after purchases, restores and returns to the foreground, not on a timer. Adapty has no cache invalidation, so its refresh reads like any other read.
+RevenueCat's customer info listener and Adapty's `onLatestProfileLoad` already make Perk read again after SDK activity, but only as a request to read: `refresh()` asks for the strongest read the adapter can do. For RevenueCat that deletes the SDK's cache first: refresh after purchases and restores, not at every return to the foreground or on a timer. Adapty has no cache invalidation, so its refresh reads like any other read.
 
 ## Returning to the foreground
 
-A subscription can change while the app is in the background. Refresh when it becomes active again:
+A subscription can change while the app is in the background.
+
+**With RevenueCat there is nothing to do.** Its SDK asks again when the app returns and its answer is older than about 5 minutes, and Perk hears of it. Do not call `refresh()` here: it deletes the SDK's cache first, so a customer who returns without internet, and then starts the app once more without internet, has no plan.
+
+With Adapty, refresh when the app becomes active again:
 
 ```ts
 import { AppState } from "react-native";
@@ -162,4 +166,4 @@ In a tunnel a request often hangs instead of failing, so after 8 seconds the las
 
 ## What was verified
 
-The adapters run the Perk conformance suite and their own tests against in-process fakes of the SDKs, and their structural types are typechecked against the real SDK packages. They have not run on a device or against RevenueCat's or Adapty's backend from this repository.
+The adapters run the Perk conformance suite and their own tests against in-process fakes of the SDKs, and their structural types are typechecked against the real SDK packages. The RevenueCat adapter also ran by hand on an Android phone and in an iOS simulator against RevenueCat's Test Store; [its page](adapters/revenuecat.md#tests) says what was seen. The Adapty adapter has not run on a device or against Adapty's backend from this repository.
