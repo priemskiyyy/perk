@@ -252,7 +252,7 @@ test("the end comes while the application is open and without internet, and Perk
 
   await perk.start();
   goOffline(backend);
-  await wait(DAY + 1);
+  await wait(DAY + 5_001);
   expect(perk.entitlement("premium").get()).toBe("granted");
   await wait(9 * DAY);
   expect(perk.entitlement("premium").get()).toBe("unknown");
@@ -276,7 +276,7 @@ test("the end comes while every request hangs, and nobody stays in for that", as
   backend.delay = Number.POSITIVE_INFINITY;
   await vi.advanceTimersByTimeAsync(DAY - 1);
   expect(perk.entitlement("premium").get()).toBe("granted");
-  await vi.advanceTimersByTimeAsync(8_001);
+  await vi.advanceTimersByTimeAsync(5_000 + 8_001);
   expect(perk.entitlement("premium").get()).toBe("unknown");
   perk.dispose();
 });

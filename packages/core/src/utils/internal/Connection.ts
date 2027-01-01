@@ -493,7 +493,12 @@ export class Connection<TNative, TNativeSnapshot, TNativeEntitlement> {
       this.#session.read({ mode: operation.mode, signal: controller.signal }),
     )
       .then((snapshot) =>
-        createAcceptedSnapshot(snapshot, this.#keys, this.#now()),
+        createAcceptedSnapshot(
+          snapshot,
+          this.#keys,
+          this.#now(),
+          this.#snapshot,
+        ),
       )
       .then(
         (snapshot) => this.#settleRead(operation, snapshot),

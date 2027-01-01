@@ -72,12 +72,13 @@ const describeFreshness = (evidence: EntitlementEvidence) => {
 
 An adapter can attach a `recheckAt` to each decision: a time when the answer may change by itself, such as a subscription's expiry. RevenueCat's adapter uses an active entitlement's `expirationDateMillis`, and Adapty's an active access level's `expiresAt`.
 
-Perk schedules one timer, at the earliest `recheckAt` still ahead of the snapshot's `observedAt`, and reads again when it fires. A recheck is an ordinary read:
+Perk schedules one timer, 5 seconds after the earliest `recheckAt` still ahead of the snapshot's `observedAt`, and reads again when it fires. It waits that long because providers book a renewal around the expiry itself: RevenueCat answered a read in the same second with "not active", and had the renewal within two seconds. A recheck is an ordinary read:
 
 - It never changes access by itself. The provider may have renewed the subscription, or granted a grace period: only its next answer decides.
 - Every accepted snapshot replaces the timer, earlier or later.
 - A switch and `dispose()` cancel it, and a failed switch leaves none behind.
-- A time in the past, `NaN` or `Infinity` schedules nothing, so a stale hint cannot loop.
+- When the answer still brings no newer time, it is asked again after ever longer pauses, each as long as the time since the expiry: 10, 20, 40 seconds after it, and so on. That ends when the answer is newer, or granted without an end, and after an hour at the latest, which is 10 reads at most.
+- A time that had already passed when Perk first saw it, `NaN` or `Infinity` schedules nothing, so a stale hint cannot loop.
 - The timer does not keep a Node.js process alive, and a time further ahead than `setTimeout` can hold, about 24.8 days, reads at that limit and schedules again.
 
 `perk.diagnostics.get().recheckAt` is the next recheck, or `null`; see [Diagnostics](diagnostics.md).

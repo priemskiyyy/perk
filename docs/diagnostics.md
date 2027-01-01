@@ -55,14 +55,14 @@ perk.diagnostics.subscribe(() => {
 }
 ```
 
-| Field          | Meaning                                                                                                             |
-| -------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `adapter`      | The adapter's name, for messages only                                                                               |
-| `status`       | The same object as `perk.status.get()`                                                                              |
-| `identity`     | `{ kind: "identified" }` or `{ kind: "anonymous" }` for the subject of the accepted snapshot, or `null` without one |
-| `recheckAt`    | When Perk reads again by itself: the earliest provider hint still ahead, or `null`                                  |
-| `entitlements` | Every declared name, in schema order, with its provider key, access and the provider's `recheckAt`                  |
-| `limits`       | Every declared limit, with its provider key, `limit` as its handle reads it, and the provider's `recheckAt`         |
+| Field          | Meaning                                                                                                                                              |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `adapter`      | The adapter's name, for messages only                                                                                                                |
+| `status`       | The same object as `perk.status.get()`                                                                                                               |
+| `identity`     | `{ kind: "identified" }` or `{ kind: "anonymous" }` for the subject of the accepted snapshot, or `null` without one                                  |
+| `recheckAt`    | When Perk reads again by itself: 5 seconds after the earliest provider hint still ahead, a [repeat after an expiry](evidence.md#rechecks), or `null` |
+| `entitlements` | Every declared name, in schema order, with its provider key, access and the provider's `recheckAt`                                                   |
+| `limits`       | Every declared limit, with its provider key, `limit` as its handle reads it, and the provider's `recheckAt`                                          |
 
 ## Safe to log
 

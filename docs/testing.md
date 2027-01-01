@@ -193,7 +193,7 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-test("an expiry reads again at that time", async () => {
+test("an expiry reads again 5 seconds later", async () => {
   const mock = createMockAdapter({
     entitlements: { pro_exports: "granted" },
     recheckAt: { pro_exports: 61_000 },
@@ -203,7 +203,7 @@ test("an expiry reads again at that time", async () => {
 
   await perk.start();
   mock.entitlements.set("pro_exports", "denied");
-  await vi.advanceTimersByTimeAsync(60_000);
+  await vi.advanceTimersByTimeAsync(65_000);
 
   expect(mock.reads).toHaveLength(2);
   expect(perk.entitlement("exports").get()).toBe("denied");

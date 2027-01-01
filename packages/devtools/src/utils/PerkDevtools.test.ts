@@ -260,7 +260,7 @@ test("the overview shows the subject kind, the evidence and the next recheck, an
     Observed: formatDateTime(NOW),
     Issued: formatDateTime(NOW - 1_000),
     Revalidated: formatDateTime(NOW),
-    "Next recheck": formatDateTime(NOW + 60_000),
+    "Next recheck": formatDateTime(NOW + 65_000),
   });
   expect(shadow.textContent).not.toContain("user_1");
   devtools.unmount();
