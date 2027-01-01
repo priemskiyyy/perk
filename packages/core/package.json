@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/perk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Provider-independent, typed, reactive entitlement state: unknown, granted or denied, with safe account switching and honest evidence.",
   "type": "module",
   "license": "MIT",

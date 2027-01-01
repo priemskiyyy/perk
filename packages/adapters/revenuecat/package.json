@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/perk-revenuecat",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "RevenueCat React Native entitlements for perk: CustomerInfo access, managed identity and honest evidence, over the Purchases SDK you configure.",
   "type": "module",
   "license": "MIT",
