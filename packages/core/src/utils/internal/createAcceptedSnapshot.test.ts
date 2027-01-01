@@ -30,7 +30,12 @@ test("each requested key is decided once, and the result is a frozen copy stampe
     evidence,
   };
 
-  const accepted = createAcceptedSnapshot(snapshot, ["premium", "exports"], 10);
+  const accepted = createAcceptedSnapshot(
+    snapshot,
+    ["premium", "exports"],
+    10,
+    null,
+  );
 
   expect(entitlement.mock.calls).toEqual([["premium"], ["exports"]]);
   expect(accepted).toEqual({
@@ -43,6 +48,7 @@ test("each requested key is decided once, and the result is a frozen copy stampe
           native: { key: "premium" },
           recheckAt: null,
           limit: null,
+          overdueSince: null,
         },
       ],
       [
@@ -52,6 +58,7 @@ test("each requested key is decided once, and the result is a frozen copy stampe
           native: { key: "exports" },
           recheckAt: null,
           limit: null,
+          overdueSince: null,
         },
       ],
     ]),
@@ -85,7 +92,7 @@ test("a snapshot's entitlement is asked as a method, so a class can answer it", 
     }
   }
 
-  const accepted = createAcceptedSnapshot(new Snapshot(), ["premium"], 0);
+  const accepted = createAcceptedSnapshot(new Snapshot(), ["premium"], 0, null);
 
   expect(accepted.entitlements.get("premium")?.access).toBe("granted");
 });

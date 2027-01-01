@@ -12,6 +12,8 @@ import {
 
 const NOW = Date.UTC(2026, 8, 24, 12);
 const MINUTE = 60_000;
+/** Perk reads this long after a recheckAt, because providers book renewals around it. */
+const PAUSE = 5_000;
 
 beforeEach(() => {
   vi.useFakeTimers();
@@ -52,7 +54,7 @@ test("the clock passed as now stamps observedAt and times the recheck", async ()
   await perk.start();
   expect(getEvidence(perk.status.get())?.observedAt).toBe(CLOCK);
 
-  vi.advanceTimersByTime(MINUTE - 1);
+  vi.advanceTimersByTime(MINUTE + PAUSE - 1);
   expect(mock.reads).toHaveLength(1);
 
   vi.advanceTimersByTime(1);
@@ -105,7 +107,7 @@ test("a switch clears the evidence with the snapshot it described", async () => 
   await switched;
 });
 
-test("a future recheckAt reads once at that time; a past one schedules nothing", async () => {
+test("a future recheckAt reads once, a moment after that time; a past one schedules nothing", async () => {
   const { mock, perk } = createPerk({
     entitlements: { premium: "granted" },
     recheckAt: { premium: NOW + MINUTE, pro_exports: NOW - MINUTE },
@@ -114,15 +116,144 @@ test("a future recheckAt reads once at that time; a past one schedules nothing",
   await perk.start();
   expect(vi.getTimerCount()).toBe(1);
 
-  vi.advanceTimersByTime(MINUTE - 1);
+  vi.advanceTimersByTime(MINUTE + PAUSE - 1);
   expect(mock.reads).toHaveLength(1);
 
+  mock.recheckAt.set("premium", null);
   vi.advanceTimersByTime(1);
   expect(mock.reads).toHaveLength(2);
   expect(mock.reads[1]?.request.mode).toBe("normal");
 
   await flushMicrotasks();
   expect(vi.getTimerCount()).toBe(0);
+});
+
+const expire = async (
+  mock: ReturnType<typeof createPerk>["mock"],
+  recheckAt: number | null = null,
+) => {
+  mock.entitlements.set("premium", "denied");
+  mock.recheckAt.set("premium", recheckAt);
+  vi.advanceTimersByTime(MINUTE + PAUSE);
+  await flushMicrotasks();
+};
+
+test("a renewal the provider books after the expiry is heard without another event", async () => {
+  const { mock, perk } = createPerk({
+    entitlements: { premium: "granted" },
+    recheckAt: { premium: NOW + MINUTE },
+  });
+
+  await perk.start();
+  await expire(mock);
+  expect(perk.entitlement("premium").get()).toBe("denied");
+
+  mock.entitlements.set("premium", "granted");
+  mock.recheckAt.set("premium", NOW + 60 * MINUTE);
+  vi.advanceTimersByTime(PAUSE);
+  await flushMicrotasks();
+
+  expect(perk.entitlement("premium").get()).toBe("granted");
+  expect(mock.reads).toHaveLength(3);
+  expect(perk.diagnostics.get().recheckAt).toBe(NOW + 60 * MINUTE + PAUSE);
+});
+
+test("reads after an expiry get rarer and end after an hour", async () => {
+  const { mock, perk } = createPerk({
+    entitlements: { premium: "granted" },
+    recheckAt: { premium: NOW + MINUTE },
+  });
+
+  await perk.start();
+  await expire(mock);
+
+  const seconds: number[] = [];
+
+  while (vi.getTimerCount() > 0) {
+    vi.advanceTimersToNextTimer();
+    seconds.push((Date.now() - NOW - MINUTE) / 1_000);
+    await flushMicrotasks();
+  }
+
+  expect(seconds).toEqual([10, 20, 40, 80, 160, 320, 640, 1280, 2560]);
+  expect(perk.diagnostics.get().recheckAt).toBeNull();
+});
+
+test("a provider that keeps the passed time is asked again, and not for ever", async () => {
+  const { mock, perk } = createPerk({
+    entitlements: { premium: "granted" },
+    recheckAt: { premium: NOW + MINUTE },
+  });
+
+  await perk.start();
+  vi.advanceTimersByTime(MINUTE + PAUSE);
+  await flushMicrotasks();
+  expect(vi.getTimerCount()).toBe(1);
+
+  vi.advanceTimersByTime(24 * 60 * MINUTE);
+  await flushMicrotasks();
+  expect(vi.getTimerCount()).toBe(0);
+  expect(mock.reads.length).toBeLessThan(5);
+});
+
+test("an answer right after the expiry is asked again after the whole pause", async () => {
+  const { mock, perk } = createPerk({
+    entitlements: { premium: "granted" },
+    recheckAt: { premium: NOW + MINUTE },
+  });
+
+  await perk.start();
+  vi.advanceTimersByTime(MINUTE + 1_000);
+  mock.entitlements.set("premium", "denied");
+  mock.recheckAt.set("premium", null);
+  await perk.refresh();
+
+  expect(perk.diagnostics.get().recheckAt).toBe(NOW + MINUTE + 1_000 + PAUSE);
+});
+
+test("an entitlement that ends before its time is not asked about again", async () => {
+  const { mock, perk } = createPerk({
+    entitlements: { premium: "granted" },
+    recheckAt: { premium: NOW + MINUTE },
+  });
+
+  await perk.start();
+  mock.entitlements.set("premium", "denied");
+  mock.recheckAt.set("premium", null);
+  await perk.refresh();
+
+  expect(vi.getTimerCount()).toBe(0);
+});
+
+test("a lifetime entitlement that replaces an expired one ends the reads", async () => {
+  const { mock, perk } = createPerk({
+    entitlements: { premium: "granted" },
+    recheckAt: { premium: NOW + MINUTE },
+  });
+
+  await perk.start();
+  await expire(mock);
+  mock.entitlements.set("premium", "granted");
+  vi.advanceTimersByTime(PAUSE);
+  await flushMicrotasks();
+
+  expect(perk.entitlement("premium").get()).toBe("granted");
+  expect(vi.getTimerCount()).toBe(0);
+});
+
+test("the earlier of a late renewal and another entitlement's time is read first", async () => {
+  const { mock, perk } = createPerk({
+    entitlements: { premium: "granted", pro_exports: "granted" },
+    recheckAt: { premium: NOW + MINUTE, pro_exports: NOW + MINUTE + 12_000 },
+  });
+
+  await perk.start();
+  await expire(mock);
+  expect(perk.diagnostics.get().recheckAt).toBe(NOW + MINUTE + 2 * PAUSE);
+
+  vi.advanceTimersByTime(PAUSE);
+  await flushMicrotasks();
+  expect(perk.diagnostics.get().recheckAt).toBe(NOW + MINUTE + 12_000 + PAUSE);
 });
 
 test("a recheckAt that is not a real time schedules nothing", async () => {
@@ -142,7 +273,7 @@ test("a recheck reads again and never changes access by itself", async () => {
 
   await perk.start();
   mock.recheckAt.set("premium", NOW + 2 * MINUTE);
-  vi.advanceTimersByTime(MINUTE);
+  vi.advanceTimersByTime(MINUTE + PAUSE);
   await flushMicrotasks();
 
   expect(mock.reads).toHaveLength(2);
@@ -160,7 +291,7 @@ test("every accepted snapshot reschedules the one timer, earlier or later", asyn
   await perk.refresh();
   expect(vi.getTimerCount()).toBe(1);
 
-  vi.advanceTimersByTime(MINUTE);
+  vi.advanceTimersByTime(MINUTE + PAUSE);
   expect(mock.reads).toHaveLength(3);
   await flushMicrotasks();
 
@@ -215,8 +346,8 @@ test("the earliest of several times is the one that is read again, and diagnosti
   });
 
   await perk.start();
-  expect(perk.diagnostics.get().recheckAt).toBe(NOW + 4_000);
-  await vi.advanceTimersByTimeAsync(3_999);
+  expect(perk.diagnostics.get().recheckAt).toBe(NOW + 4_000 + PAUSE);
+  await vi.advanceTimersByTimeAsync(3_999 + PAUSE);
   expect(mock.reads).toHaveLength(1);
   await vi.advanceTimersByTimeAsync(1);
   expect(mock.reads).toHaveLength(2);

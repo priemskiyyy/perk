@@ -48,7 +48,7 @@ test("diagnostics follow the accepted snapshot and name no user", async () => {
 
   expect(diagnostics).toMatchObject({
     identity: { kind: "identified" },
-    recheckAt: 5_000,
+    recheckAt: 10_000,
     entitlements: [
       { name: "premium", key: "premium", access: "granted", recheckAt: 5_000 },
       { name: "exports", key: "pro_exports", access: "denied", recheckAt: 500 },
